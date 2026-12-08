@@ -2,6 +2,7 @@ import parse from './parse.js';
 import codegen from './codegen.js';
 import render from './render.js';
 import { hashId } from './modules.js';
+import { libHeader, libManifest, libPrefix } from './lib.js';
 import './prefs.js';
 
 const fs = (typeof process?.version !== 'undefined' ? (await import('node:fs')) : undefined);
@@ -75,8 +76,11 @@ export default (code, module = Prefs.module, opts = {}) => {
   Prefs.module = module;
 
   let target = Prefs.target ?? 'c';
+  // a shared library: the entry module's exported functions as a C interface
+  const lib = target === 'shared';
 
   let outFile = Prefs.o;
+  if (lib) outFile ??= `lib${(globalThis.file ?? 'out').split('/').at(-1).split('.')[0]}.so`;
   const logProgress = !Prefs.quiet && (Prefs.profileCompiler || !!outFile);
 
   globalThis.pageSize = Prefs.pageSize ?? (65536 / 4);
@@ -102,15 +106,25 @@ export default (code, module = Prefs.module, opts = {}) => {
 
   // module programs build one cached C unit per source: `c -o foo.c` emits one file, `c -o foo` a dir of units
   const cFileOut = !!outFile && /\.(c|cc|cpp|cxx|h|hpp|mm)$/i.test(outFile);
-  const outDir = !!outFile && !cFileOut && (target === 'c' || outFile.endsWith('/') || (fs.existsSync(outFile) && fs.statSync(outFile).isDirectory()));
-  const split = !!cg.units && (target === 'native' || outDir);
+  // a library's c is one unit, `shared -o foo.c` only emits it
+  if (lib && cFileOut) target = 'c';
+  const outDir = !lib && !!outFile && !cFileOut && (target === 'c' || outFile.endsWith('/') || (fs.existsSync(outFile) && fs.statSync(outFile).isDirectory()));
+  const split = !lib && !!cg.units && (target === 'native' || outDir);
 
   if (logProgress) progressStart('rendering C...');
   const t4 = performance.now();
-  const cOut = render({ ...cg, prefs: { ...cg.prefs, split } });
+  const cOut = render({ ...cg, prefs: { ...cg.prefs, split, lib } });
   const c = typeof cOut === 'string' ? cOut : cOut.c;
   // stop the render spinner on every target, or the native path's setInterval spins forever
   if (logProgress) progressDone('rendered C', t4);
+
+  // the header and manifest describing a library's interface go beside it
+  if (lib && outFile) {
+    const base = outFile.replace(/.[^./]*$/, '');
+    const info = { library: outFile.split('/').at(-1), prefix: libPrefix() };
+    fs.writeFileSync(`${base}.h`, libHeader(cg.exports ?? [], info));
+    fs.writeFileSync(`${base}.json`, libManifest(cg.exports ?? [], info));
+  }
 
   if (target === 'c') {
     if (split) {
@@ -134,8 +148,10 @@ export default (code, module = Prefs.module, opts = {}) => {
     return;
   }
 
-  if (target === 'native') {
+  if (target === 'native' || lib) {
     outFile ??= file.split('/').at(-1).split('.')[0];
+    if (lib && process.platform !== 'linux') throw new Error('porf shared builds shared libraries on linux only for now, use -o lib.c to emit the c on this platform');
+    if (lib && Prefs.musl) throw new Error('porf shared cannot be combined with --musl');
     const native = () => {
       // clang where installed unless given: gcc builds are much slower
       const given = Prefs.compiler ?? process.env.CC ?? Prefs.cxx ?? process.env.CXX;
@@ -181,6 +197,8 @@ export default (code, module = Prefs.module, opts = {}) => {
         [ '-Wl,-stack_size,0x4000000', ...(Prefs.d ? [] : [ '-Wl,-dead_strip', '-Wl,-dead_strip_dylibs', '-Wl,-x', '-Wl,-exported_symbol,_main', '-Wl,-no_compact_unwind' ]) ] :
         [ '-Wl,--gc-sections' ];
       const darwinReleaseCompileArgs = process.platform === 'darwin' && !Prefs.d ? [ '-fvisibility=hidden' ] : [];
+      // only the library's interface is exported, it marks its symbols itself
+      const libCompileArgs = lib ? [ '-fPIC', '-fvisibility=hidden', '-pthread' ] : [];
       const libs = linkFlags(cg.linkLibs);
       // headers-only uses too: unused helpers kept at -O0 still reference it, and the archive links only what is used
       const adaLib = usesAda ? ada.adaBuild(cxx.join(' ')) : null;
@@ -195,6 +213,7 @@ export default (code, module = Prefs.module, opts = {}) => {
         // js arithmetic rounds every op, no fused multiply-add
         '-ffp-contract=off',
         ...darwinReleaseCompileArgs,
+        ...libCompileArgs,
         ...compilerArgs,
         // linux has no continuous mode without it, and only compiles take it
         ...(Prefs.pgoGen && process.platform !== 'darwin' ? [ '-mllvm', '-runtime-counter-relocation' ] : []),
@@ -245,6 +264,7 @@ export default (code, module = Prefs.module, opts = {}) => {
       const args = [
         ...linker,
         ...(Prefs.musl ? [ '-static' ] : []),
+        ...(lib ? [ '-shared' ] : []),
         ...(objects ?? [ '-xc', '-', ...compileOnlyArgs ]),
         '-o', outFile, // set path for output
         ...(uws ? [ uws.archive ] : []),

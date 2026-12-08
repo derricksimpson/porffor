@@ -1,6 +1,7 @@
 import './prefs.js';
 import parse from './parser/index.js';
 import lowerTs from './typescript.js';
+import { signatureOf, checkExportName, libPrefix, TABLE_GLOBAL } from './lib.js';
 
 const fs = (typeof process?.version !== 'undefined' ? (await import('node:fs')) : undefined);
 
@@ -1622,6 +1623,36 @@ export default (entrySource, entryFile, opts = {}) => {
     } });
   }
 
+  // shared libraries export the entry's functions: they are kept in a global table, which the C interface calls through
+  let libExports = null;
+  if (opts.lib) {
+    if (!entryMod.esm) throw new SyntaxError('porffor: a shared library needs an ES module entry, with its functions exported by export');
+    const prefix = libPrefix();
+    // a function's declaration, where its signature is
+    const functionNode = global => {
+      const owner = [ ...modules.values() ].find(m => m.esm && global.endsWith('#m' + m.id));
+      for (const x of owner?.body ?? []) {
+        if (x.type === 'FunctionDeclaration' && x.id.name === global) return x;
+        const d = x.type === 'VariableDeclaration' && x.declarations.length === 1 ? x.declarations[0] : null;
+        if (d?.id.name === global && (d.init?.type === 'ArrowFunctionExpression' || d.init?.type === 'FunctionExpression')) return d.init;
+      }
+      return null;
+    };
+    libExports = [];
+    for (const name of Object.keys(exportNames(entryMod)).sort()) {
+      const r = resolveExport(entryMod, name);
+      // a typescript type has no binding
+      if (!r && entryMod.ts) continue;
+      if (!r || r.ambiguous) throw new SyntaxError(`porffor: cannot resolve export '${name}'`);
+      checkExportName(name, prefix);
+      const node = r.global && functionNode(r.global);
+      if (!node) throw new SyntaxError(`porffor: export '${name}' must be a function declared with function or const f = () => ..., shared libraries only export functions`);
+      libExports.push({ name, global: r.global, ...signatureOf(node, name) });
+    }
+    if (libExports.length === 0) throw new SyntaxError('porffor: a shared library needs at least one exported function');
+    entryMod.body.push(varDecl('var', TABLE_GLOBAL, { type: 'ArrayExpression', elements: libExports.map(x => ident(x.global)) }));
+  }
+
   // node's module system: cjs modules get Module objects and runtime require() finds compiled modules in #bundle
   // only when used by a module that runs, not one loaded just for its export names
   const reached = new Set([ entryMod, ...[ ...modules.values() ].filter(mod => mod.dynamic || mod.deferred || mod.required) ]);
@@ -2209,6 +2240,7 @@ export default (entrySource, entryFile, opts = {}) => {
   return {
     type: 'Program', sourceType: opts.script ? 'script' : 'module', body,
     _ts: anyTs,
+    _libExports: libExports,
     _units: order.map(mod => ({ id: mod.id, name: mod.rel }))
   };
 };

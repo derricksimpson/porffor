@@ -6948,6 +6948,9 @@ export default (program, opts = {}) => {
     includeBuiltin(topLevelFunc, '__ecma262_RejectPromise');
   }
 
+  // a shared library reports uncaught exceptions to its caller as their string
+  if (!globalThis.precompile && program._libExports) includeBuiltin(topLevelFunc, '__ecma262_ToString');
+
   for (const f of funcs.slice()) if (f.referenced || f.export) f.generate?.();
 
   for (let pass = 0; pass < 64; pass++) {
@@ -6992,6 +6995,7 @@ export default (program, opts = {}) => {
     linkLibs: [ ...linkLibs ],
     globals: renderGlobals,
     entry: entryName,
+    exports: program._libExports ?? null,
     prefs: rawHead.length ? { ...Prefs, rawHead: [ Prefs.rawHead, ...rawHead ].filter(Boolean).join('\n') } : Prefs,
     usedTypes,
     bigints: mayHaveBigInt
