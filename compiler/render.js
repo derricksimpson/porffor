@@ -6,6 +6,7 @@ import {
 } from './ir.js';
 import { TYPES, TYPE_NAMES, ITERATOR_TYPES } from './types.js';
 import { ieee754_binary64 } from './encoding.js';
+import { libShim, libPrefix, TABLE_GLOBAL } from './lib.js';
 
 // C type per IR value type
 const CT = [];
@@ -298,7 +299,7 @@ const f64Lit = value => {
   return `porf_bits_to_f64(0x${hex}ull)`;
 };
 
-export default ({ funcs, data = [], dataUnits = [], globals = [], entry = null, prefs = {}, usedTypes = null, units = null, bigints = true }) => {
+export default ({ funcs, data = [], dataUnits = [], globals = [], entry = null, exports = null, prefs = {}, usedTypes = null, units = null, bigints = true }) => {
   // split: one C file per unit sharing a header, link-time constants as externs
   const split = !!prefs.split;
   const st = split ? '' : 'static ';
@@ -2046,8 +2047,16 @@ ${st}jsval porf_call_dynamic_arr(jsval fn, jsval thisv, jsval newtv, jsval arr) 
 
   if (entry) {
     // units read the arena base as a constant: nothing using it shares a function with its init
-    emit(`PORF_NOINLINE static void porf_start(void) {\n  porf_data_init();\n  ${fnSym(funcByName.get(entry))}();\n}\n` +
-      `int main(int argc, char** argv) {\n  porf_init(argc, argv);\n  ${gcEnabled ? 'volatile int porf_stack_anchor = 0;\n  porf_c_stack_top = (void*)&porf_stack_anchor;\n  ' : ''}porf_start();\n  return 0;\n}\n`);
+    emit(`PORF_NOINLINE static void porf_start(void) {\n  porf_data_init();\n  ${fnSym(funcByName.get(entry))}();\n}\n`);
+    if (prefs.lib) {
+      // a shared library has no main: its C interface starts the program on first use
+      const table = globals.find(g => g.name === TABLE_GLOBAL);
+      if (!table || table.type !== T.jsval) throw new Error('render: shared library export table missing');
+      const runJobs = funcByName.get('__Porffor_promise_runJobs');
+      emit(libShim({ exports: exports ?? [], prefix: libPrefix(), table: sanitize(TABLE_GLOBAL), toStr: toStr ? fnSym(toStr) : null, runJobs: runJobs ? fnSym(runJobs) : null }));
+    } else {
+      emit(`int main(int argc, char** argv) {\n  porf_init(argc, argv);\n  ${gcEnabled ? 'volatile int porf_stack_anchor = 0;\n  porf_c_stack_top = (void*)&porf_stack_anchor;\n  ' : ''}porf_start();\n  return 0;\n}\n`);
+    }
   }
 
   if (usesMath) prelude.splice(1, 0, '#include <math.h>\n');
@@ -2243,7 +2252,7 @@ ${st}void porf_gc_collect(int minor) { (void)minor; }
 `;
 };
 
-const PORF_GC_ALLOC = () => {
+const PORF_GC_ALLOC = (prefs = {}) => {
   const st = 'static ';
   const sti = 'static inline ';
 
@@ -2447,8 +2456,9 @@ static void porf_gc_alias_init(void) {
     if (seg->vmaddr + slide + seg->vmsize > hi) hi = seg->vmaddr + slide + seg->vmsize;
   }
 #elif defined(__linux__) && !defined(__TINYC__)
-  extern char __executable_start[], _end[];
-  const u64 lo = (u64)(uintptr_t)__executable_start, hi = (u64)(uintptr_t)_end;
+  // a shared library's image starts at its elf header, __executable_start is the host's
+  extern char ${prefs.lib ? '__ehdr_start' : '__executable_start'}[], _end[];
+  const u64 lo = (u64)(uintptr_t)${prefs.lib ? '__ehdr_start' : '__executable_start'}, hi = (u64)(uintptr_t)_end;
 #else
   const u64 lo = 0, hi = 0;
 #endif
@@ -4755,7 +4765,7 @@ static u32 porf_str_builder_last = 0;
 // deepest stack a collection has scanned
 static uintptr_t porf_gc_stack_lo = UINTPTR_MAX;
 
-${prefs.gc === false ? PORF_BUMP_ALLOC() : PORF_GC_ALLOC()}
+${prefs.gc === false ? PORF_BUMP_ALLOC() : PORF_GC_ALLOC(prefs)}
 
 // zero the stack below before blocking, as deep as a gc has scanned, so stale words don't become false roots
 ${st}__attribute__((noinline)) void porf_scrub_stack(void) {
