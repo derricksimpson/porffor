@@ -29,6 +29,7 @@ const help = () => {
     [ '', 34, 'foo.js', 'Run a script' ],
     [ 'c', 94, 'foo.js -o foo.c', 'Compile to C source code' ],
     [ 'native', 94, 'foo.js -o foo', 'Compile to a native binary' ],
+    [ 'shared', 94, 'foo.ts -o libfoo.so', 'Compile exported functions to a shared library' ],
   ]) {
     if (cmd.length > 0) post = ' ' + post;
 
@@ -54,6 +55,7 @@ const help = () => {
     for (let [ flag, desc ] of Object.entries({
       'profile-compiler': 'Log general compiler performance (on by default when compiling to a file)',
       module: 'Parse input as a module (detected like node otherwise)',
+      'lib-prefix=x': 'Prefix for the symbols of a shared library (porf shared)',
       'jN': 'Parallel C compile jobs for module builds (default: CPU count)',
     })) {
       flag = '-' + flag;
@@ -126,7 +128,7 @@ if (options.includes('-v') || options.includes('--version')) {
 }
 
 // porf foo.js -o foo builds like porf native foo.js -o foo
-if (args[scriptAt] === 'c' || args[scriptAt] === 'native' || options.includes('-o') || args[scriptAt + 1] === '-o') {
+if (args[scriptAt] === 'c' || args[scriptAt] === 'native' || args[scriptAt] === 'shared' || options.includes('-o') || args[scriptAt + 1] === '-o') {
   // porf c|native [...prefs] file: every flag is a pref
   const nonFlagArgs = [];
   for (let i = 0; i < args.length; i++) {
@@ -137,11 +139,19 @@ if (args[scriptAt] === 'c' || args[scriptAt] === 'native' || options.includes('-
     if (args[i][0] !== '-') nonFlagArgs.push(args[i]);
   }
 
-  const command = [ 'c', 'native' ].includes(nonFlagArgs[0]) ? nonFlagArgs.shift() : 'native';
+  const command = [ 'c', 'native', 'shared' ].includes(nonFlagArgs[0]) ? nonFlagArgs.shift() : 'native';
   const file = globalThis.file = nonFlagArgs[0];
   Prefs.target = command;
   const source = fs.readFileSync(file, 'utf8');
-  await compile(source, Prefs.module ?? isEsmSource(fs.realpathSync(file), source));
+  try {
+    // a shared library's interface is the entry module's exports
+    await compile(source, command === 'shared' || (Prefs.module ?? isEsmSource(fs.realpathSync(file), source)));
+  } catch (e) {
+    // a library's interface errors are the user's to fix, not crashes
+    if (command !== 'shared' || !(e instanceof SyntaxError) || !e.message.startsWith('porffor: ')) throw e;
+    console.error(`error: ${e.message.slice(9)}`);
+    process.exit(1);
+  }
   process.exit(0);
 }
 
