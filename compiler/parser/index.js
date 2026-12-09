@@ -1765,6 +1765,7 @@ const parseExprAtom = (refDE, noIn, forNew) => {
     }
 
     default:
+      if (jsx && tokKind === T_LT) return jsxParseExprAtom(noIn);
       if (ts) {
         const node = tsParseExprAtom(refDE, noIn, canBeArrow);
         if (node) return node;
@@ -4677,8 +4678,344 @@ const tsParseImplements = () => {
   return list;
 };
 
+// JSX (.jsx / .tsx): lowered to factory calls as it is parsed (classic runtime), so no later pass sees JSX nodes
+// types in the surrounding ts are untouched. the element syntax itself is scanned by hand: text and
+// attribute strings are not js tokens, only {expressions} go back through the js parser
+let jsx = false, jsxFactory = 'React.createElement', jsxFragment = 'React.Fragment';
+
+// the html 4 entity set jsx uses (same as babel/tsc): latin-1 by position from U+00A0, the rest by code point
+const JSX_LATIN1 = ('nbsp iexcl cent pound curren yen brvbar sect uml copy ordf laquo not shy reg macr deg plusmn sup2 sup3 acute micro para middot cedil sup1 ordm raquo frac14 frac12 frac34 iquest ' +
+  'Agrave Aacute Acirc Atilde Auml Aring AElig Ccedil Egrave Eacute Ecirc Euml Igrave Iacute Icirc Iuml ETH Ntilde Ograve Oacute Ocirc Otilde Ouml times ' +
+  'Oslash Ugrave Uacute Ucirc Uuml Yacute THORN szlig agrave aacute acirc atilde auml aring aelig ccedil egrave eacute ecirc euml igrave iacute icirc iuml ' +
+  'eth ntilde ograve oacute ocirc otilde ouml divide oslash ugrave uacute ucirc uuml yacute thorn yuml').split(' ');
+
+const JSX_ENTITY_CODES = {
+  quot: 34, amp: 38, apos: 39, lt: 60, gt: 62, OElig: 338, oelig: 339, Scaron: 352, scaron: 353, Yuml: 376, fnof: 402, circ: 710, tilde: 732,
+  Alpha: 913, Beta: 914, Gamma: 915, Delta: 916, Epsilon: 917, Zeta: 918, Eta: 919, Theta: 920, Iota: 921, Kappa: 922, Lambda: 923, Mu: 924,
+  Nu: 925, Xi: 926, Omicron: 927, Pi: 928, Rho: 929, Sigma: 931, Tau: 932, Upsilon: 933, Phi: 934, Chi: 935, Psi: 936, Omega: 937,
+  alpha: 945, beta: 946, gamma: 947, delta: 948, epsilon: 949, zeta: 950, eta: 951, theta: 952, iota: 953, kappa: 954, lambda: 955, mu: 956,
+  nu: 957, xi: 958, omicron: 959, pi: 960, rho: 961, sigmaf: 962, sigma: 963, tau: 964, upsilon: 965, phi: 966, chi: 967, psi: 968, omega: 969,
+  thetasym: 977, upsih: 978, piv: 982,
+  ensp: 8194, emsp: 8195, thinsp: 8201, zwnj: 8204, zwj: 8205, lrm: 8206, rlm: 8207, ndash: 8211, mdash: 8212, lsquo: 8216, rsquo: 8217,
+  sbquo: 8218, ldquo: 8220, rdquo: 8221, bdquo: 8222, dagger: 8224, Dagger: 8225, bull: 8226, hellip: 8230, permil: 8240, prime: 8242,
+  Prime: 8243, lsaquo: 8249, rsaquo: 8250, oline: 8254, frasl: 8260, euro: 8364, image: 8465, weierp: 8472, real: 8476, trade: 8482,
+  alefsym: 8501, larr: 8592, uarr: 8593, rarr: 8594, darr: 8595, harr: 8596, crarr: 8629, lArr: 8656, uArr: 8657, rArr: 8658, dArr: 8659,
+  hArr: 8660, forall: 8704, part: 8706, exist: 8707, empty: 8709, nabla: 8711, isin: 8712, notin: 8713, ni: 8715, prod: 8719, sum: 8721,
+  minus: 8722, lowast: 8727, radic: 8730, prop: 8733, infin: 8734, ang: 8736, and: 8743, or: 8744, cap: 8745, cup: 8746, int: 8747,
+  there4: 8756, sim: 8764, cong: 8773, asymp: 8776, ne: 8800, equiv: 8801, le: 8804, ge: 8805, sub: 8834, sup: 8835, nsub: 8836, sube: 8838,
+  supe: 8839, oplus: 8853, otimes: 8855, perp: 8869, sdot: 8901, lceil: 8968, rceil: 8969, lfloor: 8970, rfloor: 8971, lang: 10216,
+  rang: 10217, loz: 9674, spades: 9824, clubs: 9827, hearts: 9829, diams: 9830
+};
+
+const jsxEntity = name => {
+  const i = JSX_LATIN1.indexOf(name);
+  if (i !== -1) return String.fromCharCode(0xa0 + i);
+  const cp = JSX_ENTITY_CODES[name];
+  return typeof cp === 'number' ? String.fromCodePoint(cp) : undefined;
+};
+
+
+const jsxDecode = s => s.indexOf('&') === -1 ? s : s.replace(/&(?:#[xX]([0-9a-fA-F]+)|#([0-9]+)|([A-Za-z][A-Za-z0-9]*));/g, (m, hex, dec, name) => {
+  if (name) return jsxEntity(name) ?? m;
+  const cp = hex ? parseInt(hex, 16) : parseInt(dec, 10);
+  return cp <= 0x10ffff ? String.fromCodePoint(cp) : m;
+});
+
+// react's whitespace rules: lines are trimmed, blank lines dropped, the rest joined by single spaces
+const jsxCleanText = raw => {
+  const lines = raw.split(/\r\n|\n|\r/);
+  let last = 0;
+  for (let i = 0; i < lines.length; i++) if (/[^ \t]/.test(lines[i])) last = i;
+
+  let out = '';
+  for (let i = 0; i < lines.length; i++) {
+    let line = lines[i].replace(/\t/g, ' ');
+    if (i !== 0) line = line.replace(/^ +/, '');
+    if (i !== lines.length - 1) line = line.replace(/ +$/, '');
+    if (line) {
+      out += line;
+      if (i !== last) out += ' ';
+    }
+  }
+  return out;
+};
+
+// whitespace and comments between tag parts
+const jsxSkipSpace = () => {
+  while (pos < inputLen) {
+    const c = input.charCodeAt(pos);
+    if (isNewline(c) || isSpace(c)) pos++;
+    else if (c === 47 && input.charCodeAt(pos + 1) === 42) {
+      const end = input.indexOf('*/', pos + 2);
+      if (end === -1) raise(pos, 'Unterminated comment');
+      pos = end + 2;
+    } else if (c === 47 && input.charCodeAt(pos + 1) === 47) {
+      pos += 2;
+      skipLineComment();
+    } else break;
+  }
+};
+
+// jsx identifiers are js identifiers that may also contain '-'
+const jsxIdent = () => {
+  const start = pos;
+  if (pos >= inputLen || !isIdStart(fullCodePoint())) raise(pos, 'Unexpected token, expected a JSX identifier');
+  while (pos < inputLen) {
+    const cp = fullCodePoint();
+    if (!isIdChar(cp) && cp !== 45) break;
+    pos += cp > 0xffff ? 2 : 1;
+  }
+  return { type: 'JSXIdentifier', start, end: pos, name: input.slice(start, pos) };
+};
+
+const jsxElementName = () => {
+  const start = pos;
+  let name = jsxIdent();
+  if (input.charCodeAt(pos) === 58) {
+    pos++;
+    return { type: 'JSXNamespacedName', start, end: pos, namespace: name, name: jsxIdent() };
+  }
+  while (input.charCodeAt(pos) === 46) {
+    pos++;
+    name = { type: 'JSXMemberExpression', start, end: pos, object: name, property: jsxIdent() };
+    name.end = pos;
+  }
+  return name;
+};
+
+const jsxNameString = n => n.type === 'JSXIdentifier' ? n.name :
+  n.type === 'JSXNamespacedName' ? n.namespace.name + ':' + n.name.name :
+  jsxNameString(n.object) + '.' + n.property.name;
+
+const jsxRef = (path, start, end) => {
+  const parts = path.split('.');
+  let node = { type: 'Identifier', start, end, name: parts[0] };
+  for (let i = 1; i < parts.length; i++) {
+    node = { type: 'MemberExpression', start, end, object: node, property: { type: 'Identifier', start, end, name: parts[i] }, computed: false, optional: false };
+  }
+  return node;
+};
+
+// lowercase tags are intrinsic elements (strings), anything else is a reference
+// (the object of a member expression is always a reference: <ui.Box> is ui.Box, not the string 'ui.Box')
+const jsxTag = (n, isMemberObject = false) => {
+  if (n.type === 'JSXNamespacedName') return { type: 'Literal', start: n.start, end: n.end, value: jsxNameString(n) };
+  if (n.type === 'JSXMemberExpression') {
+    return { type: 'MemberExpression', start: n.start, end: n.end, object: jsxTag(n.object, true), property: { type: 'Identifier', start: n.property.start, end: n.property.end, name: n.property.name }, computed: false, optional: false };
+  }
+  if (n.name === 'this') return { type: 'ThisExpression', start: n.start, end: n.end };
+  if (!isMemberObject && /^[a-z]/.test(n.name)) return { type: 'Literal', start: n.start, end: n.end, value: n.name };
+  return { type: 'Identifier', start: n.start, end: n.end, name: n.name };
+};
+
+// at '{' of an expression container: parses the js expression and leaves pos after the '}'
+const jsxExpression = (allowEmpty, allowSpread) => {
+  pos++; // {
+  next();
+  if (tokKind === T_RBRACE) {
+    if (!allowEmpty) raise(tokStart, 'JSX attributes must only be assigned a non-empty expression');
+    pos = tokEnd;
+    return null;
+  }
+
+  let spread = false, start = tokStart;
+  if (allowSpread && tokKind === T_ELLIPSIS) {
+    spread = true;
+    next();
+  }
+  const expression = parseExpression(false, null);
+  if (tokKind !== T_RBRACE) unexpected();
+  pos = tokEnd;
+  return spread ? { type: 'SpreadElement', start, end: pos, argument: expression } : expression;
+};
+
+// pos is just after '<'
+const jsxParseElement = () => {
+  const start = pos - 1;
+  jsxSkipSpace();
+
+  const fragment = input.charCodeAt(pos) === 62;
+  const name = fragment ? null : jsxElementName();
+
+  // <Foo<string> ... />
+  if (name && ts && input.charCodeAt(pos) === 60) {
+    next();
+    tsParseTypeArgs();
+    pos = prevEnd;
+  }
+
+  const props = [];
+  let selfClosing = false;
+  while (true) {
+    jsxSkipSpace();
+    if (pos >= inputLen) raise(start, 'Unterminated JSX contents');
+    const c = input.charCodeAt(pos);
+    if (c === 62) {
+      pos++;
+      break;
+    }
+    if (c === 47) {
+      // `/` and `>` are separate tokens, so `<a / >` and a newline between them are fine
+      pos++;
+      jsxSkipSpace();
+      if (input.charCodeAt(pos) !== 62) raise(pos, 'Unexpected token, expected ">"');
+      pos++;
+      selfClosing = true;
+      break;
+    }
+    if (fragment) raise(pos, 'Unexpected token, expected ">"');
+
+    const attrStart = pos;
+    if (c === 123) { // {...props}
+      pos++;
+      next();
+      if (tokKind !== T_ELLIPSIS) unexpected();
+      next();
+      const argument = parseMaybeAssign(false, null);
+      if (tokKind !== T_RBRACE) unexpected();
+      pos = tokEnd;
+      props.push({ type: 'SpreadElement', start: attrStart, end: pos, argument });
+      continue;
+    }
+
+    const attr = jsxIdent();
+    let key;
+    if (input.charCodeAt(pos) === 58) {
+      pos++;
+      const second = jsxIdent();
+      key = { type: 'Literal', start: attrStart, end: pos, value: attr.name + ':' + second.name };
+    } else if (attr.name.indexOf('-') === -1) {
+      key = { type: 'Identifier', start: attr.start, end: attr.end, name: attr.name };
+    } else {
+      key = { type: 'Literal', start: attr.start, end: attr.end, value: attr.name };
+    }
+
+    let value = { type: 'Literal', start: pos, end: pos, value: true };
+    jsxSkipSpace();
+    if (input.charCodeAt(pos) === 61) {
+      pos++;
+      jsxSkipSpace();
+      const q = input.charCodeAt(pos);
+      if (q === 34 || q === 39) {
+        const end = input.indexOf(input[pos], pos + 1);
+        if (end === -1) raise(pos, 'Unterminated string constant');
+        value = { type: 'Literal', start: pos, end: end + 1, value: jsxDecode(input.slice(pos + 1, end)) };
+        pos = end + 1;
+      } else if (q === 123) {
+        value = jsxExpression(false, false);
+      } else if (q === 60) {
+        pos++;
+        value = jsxParseElement();
+      } else {
+        raise(pos, 'JSX value should be either an expression or a quoted JSX text');
+      }
+    }
+    props.push({ type: 'Property', start: attrStart, end: pos, method: false, shorthand: false, computed: false, key, kind: 'init', value });
+  }
+
+  const children = [];
+  if (!selfClosing) {
+    while (true) {
+      const textStart = pos;
+      while (pos < inputLen) {
+        const c = input.charCodeAt(pos);
+        if (c === 123 || c === 60) break;
+        if (c === 62 || c === 125) raise(pos, `Unexpected token \`${input[pos]}\`. Did you mean \`{'${input[pos]}'}\` or \`&${c === 62 ? 'gt' : 'rbrace'};\`?`);
+        pos++;
+      }
+      if (pos >= inputLen) raise(start, 'Unterminated JSX contents');
+
+      if (pos > textStart) {
+        const text = jsxCleanText(jsxDecode(input.slice(textStart, pos)));
+        if (text) children.push({ type: 'Literal', start: textStart, end: pos, value: text });
+      }
+
+      if (input.charCodeAt(pos) === 123) {
+        const child = jsxExpression(true, true);
+        if (child) children.push(child);
+        continue;
+      }
+
+      if (input.charCodeAt(pos + 1) === 47) { // closing tag
+        pos += 2;
+        jsxSkipSpace();
+        if (fragment) {
+          if (input.charCodeAt(pos) !== 62) raise(pos, 'Expected corresponding JSX closing tag for <>');
+        } else {
+          const closeStart = pos;
+          if (input.charCodeAt(pos) === 62) raise(pos, `Expected corresponding JSX closing tag for <${jsxNameString(name)}>`);
+          const closing = jsxElementName();
+          if (jsxNameString(closing) !== jsxNameString(name)) raise(closeStart, `Expected corresponding JSX closing tag for <${jsxNameString(name)}>`);
+          jsxSkipSpace();
+          if (input.charCodeAt(pos) !== 62) raise(pos, 'Unexpected token, expected ">"');
+        }
+        pos++;
+        break;
+      }
+
+      pos++; // <
+      children.push(jsxParseElement());
+    }
+  }
+
+  const end = pos;
+  return {
+    type: 'CallExpression', start, end, optional: false,
+    callee: jsxRef(jsxFactory, start, end),
+    arguments: [
+      fragment ? jsxRef(jsxFragment, start, end) : jsxTag(name),
+      props.length ? { type: 'ObjectExpression', start, end, properties: props } : { type: 'Literal', start, end, value: null },
+      ...children
+    ]
+  };
+};
+
+// expression-start '<' in jsx mode
+const jsxParseExprAtom = noIn => {
+  const start = tokStart;
+
+  // tsx: <T,>(x: T) => x, <T extends U>(x: T) => x, <T = U>(x: T) => x and <const T,>(x: T) => x
+  // are generic arrows, any other '<' is an element
+  if (ts) {
+    const st = saveState();
+    next();
+    let generic = false;
+    if (tokKind === T_CONST) next();
+    if (tokKind === T_NAME) {
+      next();
+      generic = tokKind === T_COMMA || tokKind === T_EXTENDS || tokKind === T_EQ;
+    }
+    restoreState(st);
+    if (generic) {
+      const arrow = tsTry(() => {
+        const typeParameters = tsParseTypeParams();
+        if (tokKind !== T_LPAREN) unexpected();
+        return tsParseArrowTail(start, false, noIn, typeParameters);
+      });
+      if (arrow) return arrow;
+    }
+  }
+
+  pos = start + 1;
+  const node = jsxParseElement();
+  tokEnd = pos;
+  next();
+  return node;
+};
+
 export default (src, opts = {}) => {
   initLexer(src, !!opts.module, !!opts.ts);
+
+  jsx = !!opts.jsx;
+  jsxFactory = opts.jsxFactory || 'React.createElement';
+  jsxFragment = opts.jsxFragment || 'React.Fragment';
+  if (jsx) {
+    // /** @jsx h */ and /** @jsxFrag Fragment */ pragmas
+    const factory = /@jsx\s+([\w$.]+)/.exec(src);
+    if (factory) jsxFactory = factory[1];
+    const fragment = /@jsxFrag\s+([\w$.]+)/.exec(src);
+    if (fragment) jsxFragment = fragment[1];
+  }
 
   strict = isModule;
   topReturn = !!opts.topReturn;
