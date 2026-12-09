@@ -2048,14 +2048,23 @@ ${st}jsval porf_call_dynamic_arr(jsval fn, jsval thisv, jsval newtv, jsval arr) 
   if (entry) {
     // units read the arena base as a constant: nothing using it shares a function with its init
     emit(`PORF_NOINLINE static void porf_start(void) {\n  porf_data_init();\n  ${fnSym(funcByName.get(entry))}();\n}\n`);
+
     if (prefs.lib) {
       // a shared library has no main: its C interface starts the program on first use
       const table = globals.find(g => g.name === TABLE_GLOBAL);
-      if (!table || table.type !== T.jsval) throw new Error('render: shared library export table missing');
+      if (table?.type !== T.jsval) throw new Error('render: shared library export table missing');
+
       const runJobs = funcByName.get('__Porffor_promise_runJobs');
-      emit(libShim({ exports: exports ?? [], prefix: libPrefix(), table: sanitize(TABLE_GLOBAL), toStr: toStr ? fnSym(toStr) : null, runJobs: runJobs ? fnSym(runJobs) : null }));
+      emit(libShim({
+        exports: exports ?? [],
+        prefix: libPrefix(),
+        table: sanitize(TABLE_GLOBAL),
+        toStr: toStr && fnSym(toStr),
+        runJobs: runJobs && fnSym(runJobs)
+      }));
     } else {
-      emit(`int main(int argc, char** argv) {\n  porf_init(argc, argv);\n  ${gcEnabled ? 'volatile int porf_stack_anchor = 0;\n  porf_c_stack_top = (void*)&porf_stack_anchor;\n  ' : ''}porf_start();\n  return 0;\n}\n`);
+      const stackAnchor = gcEnabled ? 'volatile int porf_stack_anchor = 0;\n  porf_c_stack_top = (void*)&porf_stack_anchor;\n  ' : '';
+      emit(`int main(int argc, char** argv) {\n  porf_init(argc, argv);\n  ${stackAnchor}porf_start();\n  return 0;\n}\n`);
     }
   }
 
@@ -2255,6 +2264,7 @@ ${st}void porf_gc_collect(int minor) { (void)minor; }
 const PORF_GC_ALLOC = (prefs = {}) => {
   const st = 'static ';
   const sti = 'static inline ';
+  const imageStart = prefs.lib ? '__ehdr_start' : '__executable_start';
 
   // size is implicit from the page so objects need no headers
   const classes = [];
@@ -2457,8 +2467,8 @@ static void porf_gc_alias_init(void) {
   }
 #elif defined(__linux__) && !defined(__TINYC__)
   // a shared library's image starts at its elf header, __executable_start is the host's
-  extern char ${prefs.lib ? '__ehdr_start' : '__executable_start'}[], _end[];
-  const u64 lo = (u64)(uintptr_t)${prefs.lib ? '__ehdr_start' : '__executable_start'}, hi = (u64)(uintptr_t)_end;
+  extern char ${imageStart}[], _end[];
+  const u64 lo = (u64)(uintptr_t)${imageStart}, hi = (u64)(uintptr_t)_end;
 #else
   const u64 lo = 0, hi = 0;
 #endif
