@@ -55,10 +55,12 @@ const stripTsWrappers = node => {
 
 // entry: link options for a program entry ({ file?, scripts? }), null for a lone source
 const parseProgram = (input, entry = null, evalContext = null) => {
-  const types = Prefs.parseTypes || Prefs.t || globalThis.file?.endsWith('.ts');
+  const types = Prefs.parseTypes || Prefs.t || /\.[cm]?tsx?$/.test(globalThis.file ?? '');
   globalThis.typedInput = types && Prefs.optTypes;
 
   const file = entry?.file ?? globalThis.file;
+  // .jsx and .tsx files (or --jsx) are parsed with JSX, lowered to factory calls as they parse
+  const jsx = !!Prefs.jsx || /\.[jt]sx$/.test(file ?? '');
   // cjs links as modules with a cjs entry
   const cjs = !!entry && !globalThis.precompile && !Prefs.module && (entry.cjs || /\.c[jt]s$/.test(file) || /\brequire\s*(?:[(.;,)\]}]|$)|\bmodule\.exports\b|\bexports\.[\w$]|\b__(?:file|dir)name\b/m.test(input) || (types && /\bexport\s*=(?!=)/.test(input)));
   if (cjs) Prefs.module = true;
@@ -68,7 +70,7 @@ const parseProgram = (input, entry = null, evalContext = null) => {
   const linked = entry && !globalThis.precompile && (Prefs.module || usesGlobals || /\bimport\s*\(/.test(input));
   let ast;
   try {
-    ast = linked ? link(input, file[0] === '/' ? file : process.cwd() + '/' + file, { ts: types, scripts: entry.scripts, script: !Prefs.module, cjs, lib: Prefs.target === 'shared', runtimeImports: entry.runtimeImports, runtimeGlobals: globals }) : parse(input, { module: !!Prefs.module, ts: types, eval: evalContext });
+    ast = linked ? link(input, file[0] === '/' ? file : process.cwd() + '/' + file, { ts: types, jsx, scripts: entry.scripts, script: !Prefs.module, cjs, lib: Prefs.target === 'shared', runtimeImports: entry.runtimeImports, runtimeGlobals: globals }) : parse(input, { module: !!Prefs.module, ts: types, jsx, jsxFactory: Prefs.jsxFactory, jsxFragment: Prefs.jsxFragment, eval: evalContext });
   } catch (e) {
     // like node, a script file with a top-level return is cjs ([eval] and [stdin] are not)
     if (!entry?.file || entry.file.endsWith(']') || Prefs.module || !e.message.startsWith("'return' outside of function")) throw e;

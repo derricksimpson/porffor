@@ -55,6 +55,9 @@ const help = () => {
     for (let [ flag, desc ] of Object.entries({
       'profile-compiler': 'Log general compiler performance (on by default when compiling to a file)',
       module: 'Parse input as a module (detected like node otherwise)',
+      jsx: 'Parse input as JSX (always on for .jsx and .tsx files)',
+      'jsx-factory=x': 'JSX factory (default: React.createElement, or a /** @jsx x */ pragma)',
+      'jsx-fragment=x': 'JSX fragment (default: React.Fragment, or a /** @jsxFrag x */ pragma)',
       'lib-prefix=x': 'Prefix for the symbols of a shared library (porf shared)',
       'jN': 'Parallel C compile jobs for module builds (default: CPU count)',
     })) {

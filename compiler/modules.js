@@ -75,7 +75,7 @@ export const usedNames = (node, names, out = new Set()) => {
   return out;
 };
 
-const EXTENSIONS = [ '.ts', '.tsx', '.js', '.mjs', '.mts', '.cjs', '.json' ];
+const EXTENSIONS = [ '.ts', '.tsx', '.js', '.jsx', '.mjs', '.mts', '.cjs', '.json' ];
 const resolveFile = p => {
   if (isFile(p)) return p;
   for (const ext of EXTENSIONS) if (isFile(p + ext)) return p + ext;
@@ -255,7 +255,7 @@ export const isEsmSource = (file, src) => {
   if (!/(?:^|[;}])\s*(?:import\b(?!\s*\()|export\b)/m.test(src) && !/\bimport\.meta\b|\bawait\b/.test(src)) return false;
   try {
     // ts parses module syntax in scripts too
-    return parse(src, { module: false, topReturn: true, ts: /\.tsx?$/.test(file) }).body.some(x => x.type === 'ImportDeclaration' || x.type.startsWith('Export'));
+    return parse(src, { module: false, topReturn: true, ts: /\.tsx?$/.test(file), jsx: /\.[jt]sx$/.test(file) }).body.some(x => x.type === 'ImportDeclaration' || x.type.startsWith('Export'));
   } catch {
     return true;
   }
@@ -948,7 +948,8 @@ export default (entrySource, entryFile, opts = {}) => {
     mod.ts = ts;
     mod.esm = entry ? !opts.script && !opts.cjs && !/\.c[jt]s$/.test(file) : isEsmSource(file, source);
     // cjs code is a function body to node
-    const ast = parse(source, { module: mod.esm, ts, topReturn: !mod.esm && !(entry && opts.script) });
+    const jsx = /\.[jt]sx$/.test(file) || !!(entry ? opts.jsx : Prefs.jsx);
+    const ast = parse(source, { module: mod.esm, ts, jsx, jsxFactory: Prefs.jsxFactory, jsxFragment: Prefs.jsxFragment, topReturn: !mod.esm && !(entry && opts.script) });
     if (ts) lowerTs(ast);
     mod.body = ast.body;
     literalImports(mod.body);
