@@ -1,0 +1,1216 @@
+{
+  "env": {
+    "date": "2026-12-09T02:55:01.321Z",
+    "os": "Windows_NT 10.0.26200 (gcc/binaries in WSL Ubuntu)",
+    "cpu": "AMD Ryzen 7 5800X 8-Core Processor x16",
+    "node": "v24.19.0",
+    "bun": "1.3.12",
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "opt": "-O2",
+    "porffor": "alpha 1 (ba4813d 2026-07-15)",
+    "runs": 3,
+    "jobs": 6
+  },
+  "results": [
+    {
+      "name": "01-static-element",
+      "file": "01-static-element.jsx",
+      "loc": 4,
+      "compile": {
+        "ok": true,
+        "wallMs": 496.2198,
+        "parseMs": 65,
+        "irMs": 115,
+        "cMs": 51,
+        "totalMs": 428,
+        "cKB": 500.8896484375
+      },
+      "gcc": {
+        "ok": true,
+        "ms": 6345.908399999999,
+        "binKB": 313.6171875
+      },
+      "nodeSrc": "u:\\Users\\source\\hoyst\\porffor\\bench\\jsx\\.build\\01-static-element.mjs",
+      "porffor": {
+        "html": "<p>Hello, JSX!</p>",
+        "n": 20000,
+        "checksum": 360000,
+        "create": 1.468156000000004,
+        "render": 7.062078,
+        "sameChecksum": true,
+        "wallMs": 207.08299999999872
+      },
+      "bun": {
+        "html": "<p>Hello, JSX!</p>",
+        "n": 20000,
+        "checksum": 360000,
+        "create": 0.2067999999999941,
+        "render": 1.8240000000000052,
+        "sameChecksum": true,
+        "wallMs": 139.51699999999983
+      },
+      "node": {
+        "html": "<p>Hello, JSX!</p>",
+        "n": 20000,
+        "checksum": 360000,
+        "create": 0.23389999999999844,
+        "render": 3.2687000000000097,
+        "sameChecksum": true,
+        "wallMs": 142.57450000000244
+      },
+      "verified": true
+    },
+    {
+      "name": "02-nested-elements",
+      "file": "02-nested-elements.jsx",
+      "loc": 22,
+      "compile": {
+        "ok": true,
+        "wallMs": 504.2486,
+        "parseMs": 63,
+        "irMs": 114,
+        "cMs": 51,
+        "totalMs": 422,
+        "cKB": 504.705078125
+      },
+      "gcc": {
+        "ok": true,
+        "ms": 6505.844599999999,
+        "binKB": 317.8125
+      },
+      "nodeSrc": "u:\\Users\\source\\hoyst\\porffor\\bench\\jsx\\.build\\02-nested-elements.mjs",
+      "porffor": {
+        "html": "<div><header><h1>Title</h1><nav><a>Home</a><a>About</a><a>Contact</a></nav></header><main><section><p>First</p><p>Second</p></section></main><footer>fin</footer></div>",
+        "n": 10000,
+        "checksum": 669997,
+        "create": 5.647604999999999,
+        "render": 54.357309999999984,
+        "sameChecksum": true,
+        "wallMs": 651.6296999999977
+      },
+      "bun": {
+        "html": "<div><header><h1>Title</h1><nav><a>Home</a><a>About</a><a>Contact</a></nav></header><main><section><p>First</p><p>Second</p></section></main><footer>fin</footer></div>",
+        "n": 10000,
+        "checksum": 669997,
+        "create": 2.829999999999984,
+        "render": 12.532800000000009,
+        "sameChecksum": true,
+        "wallMs": 273.482600000003
+      },
+      "node": {
+        "html": "<div><header><h1>Title</h1><nav><a>Home</a><a>About</a><a>Contact</a></nav></header><main><section><p>First</p><p>Second</p></section></main><footer>fin</footer></div>",
+        "n": 10000,
+        "checksum": 669997,
+        "create": 4.473900000000015,
+        "render": 14.993799999999993,
+        "sameChecksum": true,
+        "wallMs": 301.6177000000025
+      },
+      "verified": true
+    },
+    {
+      "name": "03-attributes",
+      "file": "03-attributes.jsx",
+      "loc": 17,
+      "compile": {
+        "ok": true,
+        "wallMs": 510.91229999999996,
+        "parseMs": 68,
+        "irMs": 109,
+        "cMs": 48,
+        "totalMs": 414,
+        "cKB": 503.943359375
+      },
+      "gcc": {
+        "ok": true,
+        "ms": 6393.6487,
+        "binKB": 317.578125
+      },
+      "nodeSrc": "u:\\Users\\source\\hoyst\\porffor\\bench\\jsx\\.build\\03-attributes.mjs",
+      "porffor": {
+        "html": "<a id=\"link-0\" href=\"https://example.com/a?b=1&amp;c=2\" title=\"a &quot;quoted&quot; title\" tabIndex=\"0\" data-index=\"0\" aria-label=\"item 0\" hidden draggable>link</a>",
+        "n": 10000,
+        "checksum": 691667,
+        "create": 4.645116999999999,
+        "render": 29.046773,
+        "sameChecksum": true,
+        "wallMs": 375.4979999999996
+      },
+      "bun": {
+        "html": "<a id=\"link-0\" href=\"https://example.com/a?b=1&amp;c=2\" title=\"a &quot;quoted&quot; title\" tabIndex=\"0\" data-index=\"0\" aria-label=\"item 0\" hidden draggable>link</a>",
+        "n": 10000,
+        "checksum": 691667,
+        "create": 1.1628000000000043,
+        "render": 7.611099999999993,
+        "sameChecksum": true,
+        "wallMs": 183.26080000000366
+      },
+      "node": {
+        "html": "<a id=\"link-0\" href=\"https://example.com/a?b=1&amp;c=2\" title=\"a &quot;quoted&quot; title\" tabIndex=\"0\" data-index=\"0\" aria-label=\"item 0\" hidden draggable>link</a>",
+        "n": 10000,
+        "checksum": 691667,
+        "create": 0.33429999999999893,
+        "render": 8.261699999999998,
+        "sameChecksum": true,
+        "wallMs": 177.08980000000156
+      },
+      "verified": true
+    },
+    {
+      "name": "04-text-expressions",
+      "file": "04-text-expressions.jsx",
+      "loc": 15,
+      "compile": {
+        "ok": true,
+        "wallMs": 518.0634,
+        "parseMs": 66,
+        "irMs": 111,
+        "cMs": 47,
+        "totalMs": 416,
+        "cKB": 503.849609375
+      },
+      "gcc": {
+        "ok": true,
+        "ms": 6871.531999999999,
+        "binKB": 317.84375
+      },
+      "nodeSrc": "u:\\Users\\source\\hoyst\\porffor\\bench\\jsx\\.build\\04-text-expressions.mjs",
+      "porffor": {
+        "html": "<div>Count: 0 doubled: 0 <span>0 items</span> / <b>even</b></div>",
+        "n": 10000,
+        "checksum": 765729,
+        "create": 2.763381999999993,
+        "render": 16.517956000000012,
+        "sameChecksum": true,
+        "wallMs": 283.53689999999915
+      },
+      "bun": {
+        "html": "<div>Count: 0 doubled: 0 <span>0 items</span> / <b>even</b></div>",
+        "n": 10000,
+        "checksum": 765729,
+        "create": 0.46300000000000097,
+        "render": 4.888799999999989,
+        "sameChecksum": true,
+        "wallMs": 183.41909999999916
+      },
+      "node": {
+        "html": "<div>Count: 0 doubled: 0 <span>0 items</span> / <b>even</b></div>",
+        "n": 10000,
+        "checksum": 765729,
+        "create": 0.6482000000000028,
+        "render": 5.226799999999997,
+        "sameChecksum": true,
+        "wallMs": 159.751400000001
+      },
+      "verified": true
+    },
+    {
+      "name": "05-function-component",
+      "file": "05-function-component.jsx",
+      "loc": 6,
+      "compile": {
+        "ok": true,
+        "wallMs": 975.5553,
+        "parseMs": 68,
+        "irMs": 123,
+        "cMs": 43,
+        "totalMs": 424,
+        "cKB": 502.6064453125
+      },
+      "gcc": {
+        "ok": true,
+        "ms": 6373.3924,
+        "binKB": 313.6796875
+      },
+      "nodeSrc": "u:\\Users\\source\\hoyst\\porffor\\bench\\jsx\\.build\\05-function-component.mjs",
+      "porffor": {
+        "html": "<h2>Hello, user0!</h2>",
+        "n": 10000,
+        "checksum": 248890,
+        "create": 1.3268699999999995,
+        "render": 6.602252,
+        "sameChecksum": true,
+        "wallMs": 174.31029999999737
+      },
+      "bun": {
+        "html": "<h2>Hello, user0!</h2>",
+        "n": 10000,
+        "checksum": 248890,
+        "create": 0.7479000000000013,
+        "render": 1.8162999999999982,
+        "sameChecksum": true,
+        "wallMs": 143.69770000000426
+      },
+      "node": {
+        "html": "<h2>Hello, user0!</h2>",
+        "n": 10000,
+        "checksum": 248890,
+        "create": 0.1828999999999965,
+        "render": 1.7687999999999988,
+        "sameChecksum": true,
+        "wallMs": 105.3891999999978
+      },
+      "verified": true
+    },
+    {
+      "name": "06-props-defaults",
+      "file": "06-props-defaults.jsx",
+      "loc": 16,
+      "compile": {
+        "ok": true,
+        "wallMs": 945.3888,
+        "parseMs": 71,
+        "irMs": 116,
+        "cMs": 45,
+        "totalMs": 422,
+        "cKB": 511.0400390625
+      },
+      "gcc": {
+        "ok": true,
+        "ms": 6340.555899999999,
+        "binKB": 322.28125
+      },
+      "nodeSrc": "u:\\Users\\source\\hoyst\\porffor\\bench\\jsx\\.build\\06-props-defaults.mjs",
+      "porffor": {
+        "html": "<div><span class=\"badge badge-gray\" data-size=\"12\">a</span><span class=\"badge badge-red\" data-size=\"12\">b</span><span class=\"badge badge-blue\" data-size=\"0\"><b>c</b></span></div>",
+        "n": 10000,
+        "checksum": 784997,
+        "create": 4.912024000000002,
+        "render": 53.740125000000006,
+        "sameChecksum": true,
+        "wallMs": 564.7270999999964
+      },
+      "bun": {
+        "html": "<div><span class=\"badge badge-gray\" data-size=\"12\">a</span><span class=\"badge badge-red\" data-size=\"12\">b</span><span class=\"badge badge-blue\" data-size=\"0\"><b>c</b></span></div>",
+        "n": 10000,
+        "checksum": 784997,
+        "create": 1.318000000000005,
+        "render": 14.002399999999994,
+        "sameChecksum": true,
+        "wallMs": 246.51420000000508
+      },
+      "node": {
+        "html": "<div><span class=\"badge badge-gray\" data-size=\"12\">a</span><span class=\"badge badge-red\" data-size=\"12\">b</span><span class=\"badge badge-blue\" data-size=\"0\"><b>c</b></span></div>",
+        "n": 10000,
+        "checksum": 784997,
+        "create": 0.556999999999988,
+        "render": 16.089799999999997,
+        "sameChecksum": true,
+        "wallMs": 247.30509999999776
+      },
+      "verified": true
+    },
+    {
+      "name": "07-children-wrapper",
+      "file": "07-children-wrapper.jsx",
+      "loc": 16,
+      "compile": {
+        "ok": true,
+        "wallMs": 469.21749999999975,
+        "parseMs": 59,
+        "irMs": 94,
+        "cMs": 47,
+        "totalMs": 386,
+        "cKB": 506.345703125
+      },
+      "gcc": {
+        "ok": true,
+        "ms": 6588.303000000001,
+        "binKB": 317.8515625
+      },
+      "nodeSrc": "u:\\Users\\source\\hoyst\\porffor\\bench\\jsx\\.build\\07-children-wrapper.mjs",
+      "porffor": {
+        "html": "<section class=\"card\"><h3>Card 0</h3><div class=\"body\"><p>One child</p><section class=\"card\"><h3>inner</h3><div class=\"body\">just text</div></section></div></section>",
+        "n": 10000,
+        "checksum": 688887,
+        "create": 2.5721649999999983,
+        "render": 51.567789000000005,
+        "sameChecksum": true,
+        "wallMs": 522.4609999999957
+      },
+      "bun": {
+        "html": "<section class=\"card\"><h3>Card 0</h3><div class=\"body\"><p>One child</p><section class=\"card\"><h3>inner</h3><div class=\"body\">just text</div></section></div></section>",
+        "n": 10000,
+        "checksum": 688887,
+        "create": 1.2600000000000051,
+        "render": 14.755900000000025,
+        "sameChecksum": true,
+        "wallMs": 235.9323000000004
+      },
+      "node": {
+        "html": "<section class=\"card\"><h3>Card 0</h3><div class=\"body\"><p>One child</p><section class=\"card\"><h3>inner</h3><div class=\"body\">just text</div></section></div></section>",
+        "n": 10000,
+        "checksum": 688887,
+        "create": 0.5008999999999872,
+        "render": 10.151899999999998,
+        "sameChecksum": true,
+        "wallMs": 205.80429999999615
+      },
+      "verified": true
+    },
+    {
+      "name": "08-fragments",
+      "file": "08-fragments.jsx",
+      "loc": 19,
+      "compile": {
+        "ok": true,
+        "wallMs": 469.5625,
+        "parseMs": 61,
+        "irMs": 106,
+        "cMs": 44,
+        "totalMs": 388,
+        "cKB": 507.255859375
+      },
+      "gcc": {
+        "ok": true,
+        "ms": 6484.821899999999,
+        "binKB": 317.953125
+      },
+      "nodeSrc": "u:\\Users\\source\\hoyst\\porffor\\bench\\jsx\\.build\\08-fragments.mjs",
+      "porffor": {
+        "html": "<dl><dt>id</dt><dd>0</dd><dt>square</dt><dd>0</dd><dt>parity</dt><dd>even</dd></dl>",
+        "n": 10000,
+        "checksum": 919264,
+        "create": 4.213460999999995,
+        "render": 39.556535999999994,
+        "sameChecksum": true,
+        "wallMs": 455.9337999999989
+      },
+      "bun": {
+        "html": "<dl><dt>id</dt><dd>0</dd><dt>square</dt><dd>0</dd><dt>parity</dt><dd>even</dd></dl>",
+        "n": 10000,
+        "checksum": 919264,
+        "create": 0.9802999999999997,
+        "render": 12.842199999999991,
+        "sameChecksum": true,
+        "wallMs": 227.5167999999976
+      },
+      "node": {
+        "html": "<dl><dt>id</dt><dd>0</dd><dt>square</dt><dd>0</dd><dt>parity</dt><dd>even</dd></dl>",
+        "n": 10000,
+        "checksum": 919264,
+        "create": 0.6463000000000108,
+        "render": 9.198399999999992,
+        "sameChecksum": true,
+        "wallMs": 188.02539999999863
+      },
+      "verified": true
+    },
+    {
+      "name": "09-conditional",
+      "file": "09-conditional.jsx",
+      "loc": 22,
+      "compile": {
+        "ok": true,
+        "wallMs": 476.9930999999997,
+        "parseMs": 71,
+        "irMs": 101,
+        "cMs": 54,
+        "totalMs": 408,
+        "cKB": 508.0419921875
+      },
+      "gcc": {
+        "ok": true,
+        "ms": 6345.2965,
+        "binKB": 321.9453125
+      },
+      "nodeSrc": "u:\\Users\\source\\hoyst\\porffor\\bench\\jsx\\.build\\09-conditional.mjs",
+      "porffor": {
+        "html": "<div><span>even</span><span>three</span><em>five</em><i>failed</i>0</div>",
+        "n": 10000,
+        "checksum": 589228,
+        "create": 3.310873000000015,
+        "render": 20.27350299999999,
+        "sameChecksum": true,
+        "wallMs": 298.8457000000053
+      },
+      "bun": {
+        "html": "<div><span>even</span><span>three</span><em>five</em><i>failed</i>0</div>",
+        "n": 10000,
+        "checksum": 589228,
+        "create": 0.8572999999999951,
+        "render": 6.090899999999991,
+        "sameChecksum": true,
+        "wallMs": 199.57970000000205
+      },
+      "node": {
+        "html": "<div><span>even</span><span>three</span><em>five</em><i>failed</i>0</div>",
+        "n": 10000,
+        "checksum": 589228,
+        "create": 0.542500000000004,
+        "render": 4.834000000000003,
+        "sameChecksum": true,
+        "wallMs": 159.09539999999834
+      },
+      "verified": true
+    },
+    {
+      "name": "10-list-map-keys",
+      "file": "10-list-map-keys.jsx",
+      "loc": 14,
+      "compile": {
+        "ok": true,
+        "wallMs": 525.4634999999998,
+        "parseMs": 68,
+        "irMs": 107,
+        "cMs": 48,
+        "totalMs": 441,
+        "cKB": 519.82421875
+      },
+      "gcc": {
+        "ok": true,
+        "ms": 6624.172,
+        "binKB": 326.765625
+      },
+      "nodeSrc": "u:\\Users\\source\\hoyst\\porffor\\bench\\jsx\\.build\\10-list-map-keys.mjs",
+      "porffor": {
+        "html": "<ul><li class=\"even\">1. apple</li><li class=\"odd\">2. banana</li><li class=\"even\">3. cherry</li><li class=\"odd\">4. date</li><li class=\"even\">5. elderberry</li><li class=\"odd\">6. fig</li><li class=\"even\">7. grape</li><li class=\"odd\">8. honeydew</li></ul>",
+        "n": 2000,
+        "checksum": 504000,
+        "create": 3.4304970000000026,
+        "render": 14.097449999999995,
+        "sameChecksum": true,
+        "wallMs": 272.66449999999895
+      },
+      "bun": {
+        "html": "<ul><li class=\"even\">1. apple</li><li class=\"odd\">2. banana</li><li class=\"even\">3. cherry</li><li class=\"odd\">4. date</li><li class=\"even\">5. elderberry</li><li class=\"odd\">6. fig</li><li class=\"even\">7. grape</li><li class=\"odd\">8. honeydew</li></ul>",
+        "n": 2000,
+        "checksum": 504000,
+        "create": 0.692300000000003,
+        "render": 3.9879999999999995,
+        "sameChecksum": true,
+        "wallMs": 174.4745999999941
+      },
+      "node": {
+        "html": "<ul><li class=\"even\">1. apple</li><li class=\"odd\">2. banana</li><li class=\"even\">3. cherry</li><li class=\"odd\">4. date</li><li class=\"even\">5. elderberry</li><li class=\"odd\">6. fig</li><li class=\"even\">7. grape</li><li class=\"odd\">8. honeydew</li></ul>",
+        "n": 2000,
+        "checksum": 504000,
+        "create": 0.6030999999999977,
+        "render": 3.9429000000000087,
+        "sameChecksum": true,
+        "wallMs": 140.8666000000012
+      },
+      "verified": true
+    },
+    {
+      "name": "11-nested-lists",
+      "file": "11-nested-lists.jsx",
+      "loc": 19,
+      "compile": {
+        "ok": true,
+        "wallMs": 525.5337000000009,
+        "parseMs": 71,
+        "irMs": 104,
+        "cMs": 46,
+        "totalMs": 434,
+        "cKB": 522.6494140625
+      },
+      "gcc": {
+        "ok": true,
+        "ms": 6579.7554,
+        "binKB": 331.0625
+      },
+      "nodeSrc": "u:\\Users\\source\\hoyst\\porffor\\bench\\jsx\\.build\\11-nested-lists.mjs",
+      "porffor": {
+        "html": "<table><tbody><tr><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr><tr><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td></tr><tr><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td></tr><tr><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td></tr><tr><td>32</td><td>33</td><td>34</td><td>35</td><td>36</td><td>37</td><td>38</td><td>39</td></tr><tr><td>40</td><td>41</td><td>42</td><td>43</td><td>44</td><td>45</td><td>46</td><td>47</td></tr></tbody></table>",
+        "n": 1000,
+        "checksum": 607200,
+        "create": 9.250001999999995,
+        "render": 21.386404,
+        "sameChecksum": true,
+        "wallMs": 375.01149999999325
+      },
+      "bun": {
+        "html": "<table><tbody><tr><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr><tr><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td></tr><tr><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td></tr><tr><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td></tr><tr><td>32</td><td>33</td><td>34</td><td>35</td><td>36</td><td>37</td><td>38</td><td>39</td></tr><tr><td>40</td><td>41</td><td>42</td><td>43</td><td>44</td><td>45</td><td>46</td><td>47</td></tr></tbody></table>",
+        "n": 1000,
+        "checksum": 607200,
+        "create": 1.2843000000000018,
+        "render": 2.7732000000000028,
+        "sameChecksum": true,
+        "wallMs": 162.636599999998
+      },
+      "node": {
+        "html": "<table><tbody><tr><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr><tr><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td></tr><tr><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td></tr><tr><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td></tr><tr><td>32</td><td>33</td><td>34</td><td>35</td><td>36</td><td>37</td><td>38</td><td>39</td></tr><tr><td>40</td><td>41</td><td>42</td><td>43</td><td>44</td><td>45</td><td>46</td><td>47</td></tr></tbody></table>",
+        "n": 1000,
+        "checksum": 607200,
+        "create": 2.477800000000002,
+        "render": 5.287199999999999,
+        "sameChecksum": true,
+        "wallMs": 177.93280000000232
+      },
+      "verified": true
+    },
+    {
+      "name": "12-spread-props",
+      "file": "12-spread-props.jsx",
+      "loc": 14,
+      "compile": {
+        "ok": true,
+        "wallMs": 525.7998999999991,
+        "parseMs": 69,
+        "irMs": 99,
+        "cMs": 41,
+        "totalMs": 417,
+        "cKB": 505.5546875
+      },
+      "gcc": {
+        "ok": true,
+        "ms": 6394.062600000001,
+        "binKB": 317.859375
+      },
+      "nodeSrc": "u:\\Users\\source\\hoyst\\porffor\\bench\\jsx\\.build\\12-spread-props.mjs",
+      "porffor": {
+        "html": "<div><button class=\"btn\" role=\"button\" data-kind=\"primary\" type=\"submit\">go 0</button><button class=\"btn off\" role=\"button\" data-kind=\"primary\" disabled>stop</button><input class=\"btn\" role=\"button\" data-kind=\"primary\" value=\"0\"></div>",
+        "n": 10000,
+        "checksum": 407774,
+        "create": 6.876775000000009,
+        "render": 69.18472899999995,
+        "sameChecksum": true,
+        "wallMs": 719.0868000000046
+      },
+      "bun": {
+        "html": "<div><button class=\"btn\" role=\"button\" data-kind=\"primary\" type=\"submit\">go 0</button><button class=\"btn off\" role=\"button\" data-kind=\"primary\" disabled>stop</button><input class=\"btn\" role=\"button\" data-kind=\"primary\" value=\"0\"></div>",
+        "n": 10000,
+        "checksum": 407774,
+        "create": 2.1561999999999983,
+        "render": 17.238500000000016,
+        "sameChecksum": true,
+        "wallMs": 261.4583999999959
+      },
+      "node": {
+        "html": "<div><button class=\"btn\" role=\"button\" data-kind=\"primary\" type=\"submit\">go 0</button><button class=\"btn off\" role=\"button\" data-kind=\"primary\" disabled>stop</button><input class=\"btn\" role=\"button\" data-kind=\"primary\" value=\"0\"></div>",
+        "n": 10000,
+        "checksum": 407774,
+        "create": 1.4770000000000039,
+        "render": 17.69890000000001,
+        "sameChecksum": true,
+        "wallMs": 268.9027999999962
+      },
+      "verified": true
+    },
+    {
+      "name": "13-style-object",
+      "file": "13-style-object.jsx",
+      "loc": 9,
+      "compile": {
+        "ok": true,
+        "wallMs": 460.0062000000016,
+        "parseMs": 65,
+        "irMs": 93,
+        "cMs": 45,
+        "totalMs": 389,
+        "cKB": 506.9892578125
+      },
+      "gcc": {
+        "ok": true,
+        "ms": 7029.9889,
+        "binKB": 317.7578125
+      },
+      "nodeSrc": "u:\\Users\\source\\hoyst\\porffor\\bench\\jsx\\.build\\13-style-object.mjs",
+      "porffor": {
+        "html": "<div style=\"background-color:tomato;margin-top:4;opacity:0;\"><span style=\"font-weight:bold;color:blue;\">styled</span><span style=\"\">maybe</span></div>",
+        "n": 10000,
+        "checksum": 612987,
+        "create": 3.1498209999999744,
+        "render": 70.591896,
+        "sameChecksum": true,
+        "wallMs": 748.1146000000008
+      },
+      "bun": {
+        "html": "<div style=\"background-color:tomato;margin-top:4;opacity:0;\"><span style=\"font-weight:bold;color:blue;\">styled</span><span style=\"\">maybe</span></div>",
+        "n": 10000,
+        "checksum": 612987,
+        "create": 3.0962000000000103,
+        "render": 30.161200000000008,
+        "sameChecksum": true,
+        "wallMs": 408.0037000000011
+      },
+      "node": {
+        "html": "<div style=\"background-color:tomato;margin-top:4;opacity:0;\"><span style=\"font-weight:bold;color:blue;\">styled</span><span style=\"\">maybe</span></div>",
+        "n": 10000,
+        "checksum": 612987,
+        "create": 0.7446999999999946,
+        "render": 25.735600000000005,
+        "sameChecksum": true,
+        "wallMs": 362.402700000006
+      },
+      "verified": true
+    },
+    {
+      "name": "14-class-names",
+      "file": "14-class-names.jsx",
+      "loc": 20,
+      "compile": {
+        "ok": true,
+        "wallMs": 469.9976000000006,
+        "parseMs": 64,
+        "irMs": 100,
+        "cMs": 46,
+        "totalMs": 397,
+        "cKB": 508.98828125
+      },
+      "gcc": {
+        "ok": true,
+        "ms": 7278.634100000001,
+        "binKB": 317.734375
+      },
+      "nodeSrc": "u:\\Users\\source\\hoyst\\porffor\\bench\\jsx\\.build\\14-class-names.mjs",
+      "porffor": {
+        "html": "<ul class=\"list tri\"><li class=\"item active\">a</li><li class=\"item active last\">b</li><li class=\"\">c</li></ul>",
+        "n": 10000,
+        "checksum": 5833,
+        "create": 18.42290799999998,
+        "render": 85.49988800000006,
+        "sameChecksum": true,
+        "wallMs": 1263.7926000000007
+      },
+      "bun": {
+        "html": "<ul class=\"list tri\"><li class=\"item active\">a</li><li class=\"item active last\">b</li><li class=\"\">c</li></ul>",
+        "n": 10000,
+        "checksum": 5833,
+        "create": 4.517800000000008,
+        "render": 9.07820000000001,
+        "sameChecksum": true,
+        "wallMs": 281.74839999999676
+      },
+      "node": {
+        "html": "<ul class=\"list tri\"><li class=\"item active\">a</li><li class=\"item active last\">b</li><li class=\"\">c</li></ul>",
+        "n": 10000,
+        "checksum": 5833,
+        "create": 3.8293000000000035,
+        "render": 8.367799999999988,
+        "sameChecksum": true,
+        "wallMs": 253.19640000000072
+      },
+      "verified": true
+    },
+    {
+      "name": "15-layout-composition",
+      "file": "15-layout-composition.jsx",
+      "loc": 41,
+      "compile": {
+        "ok": true,
+        "wallMs": 477.08480000000054,
+        "parseMs": 64,
+        "irMs": 110,
+        "cMs": 53,
+        "totalMs": 403,
+        "cKB": 585.326171875
+      },
+      "gcc": {
+        "ok": true,
+        "ms": 7523.7942,
+        "binKB": 355.3515625
+      },
+      "nodeSrc": "u:\\Users\\source\\hoyst\\porffor\\bench\\jsx\\.build\\15-layout-composition.mjs",
+      "porffor": {
+        "html": "<div class=\"layout\"><header><h1>App</h1><span>user0</span></header><aside><ul><li><a href=\"/home\">home</a></li><li><a href=\"/docs\">docs</a></li><li><a href=\"/blog\">blog</a></li></ul></aside><main><h2>Page 0</h2><p>Body text</p></main><footer>© 2026</footer></div>",
+        "n": 5000,
+        "checksum": 328887,
+        "create": 1.5821350000000223,
+        "render": 42.42120799999998,
+        "sameChecksum": true,
+        "wallMs": 450.63540000001376
+      },
+      "bun": {
+        "html": "<div class=\"layout\"><header><h1>App</h1><span>user0</span></header><aside><ul><li><a href=\"/home\">home</a></li><li><a href=\"/docs\">docs</a></li><li><a href=\"/blog\">blog</a></li></ul></aside><main><h2>Page 0</h2><p>Body text</p></main><footer>© 2026</footer></div>",
+        "n": 5000,
+        "checksum": 328887,
+        "create": 0.36930000000000973,
+        "render": 16.418199999999985,
+        "sameChecksum": true,
+        "wallMs": 289.09649999999965
+      },
+      "node": {
+        "html": "<div class=\"layout\"><header><h1>App</h1><span>user0</span></header><aside><ul><li><a href=\"/home\">home</a></li><li><a href=\"/docs\">docs</a></li><li><a href=\"/blog\">blog</a></li></ul></aside><main><h2>Page 0</h2><p>Body text</p></main><footer>© 2026</footer></div>",
+        "n": 5000,
+        "checksum": 328887,
+        "create": 0.40979999999998995,
+        "render": 13.00030000000001,
+        "sameChecksum": true,
+        "wallMs": 222.82000000000698
+      },
+      "verified": true
+    },
+    {
+      "name": "16-higher-order",
+      "file": "16-higher-order.jsx",
+      "loc": 21,
+      "compile": {
+        "ok": true,
+        "wallMs": 528.1548999999995,
+        "parseMs": 70,
+        "irMs": 103,
+        "cMs": 48,
+        "totalMs": 449,
+        "cKB": 508.3193359375
+      },
+      "gcc": {
+        "ok": true,
+        "ms": 7104.545500000002,
+        "binKB": 322.3515625
+      },
+      "nodeSrc": "u:\\Users\\source\\hoyst\\porffor\\bench\\jsx\\.build\\16-higher-order.mjs",
+      "porffor": {
+        "html": "<div class=\"border\"><label>value: <output>0</output></label></div>",
+        "n": 10000,
+        "checksum": 688890,
+        "create": 0.7522850000000005,
+        "render": 16.067192,
+        "sameChecksum": true,
+        "wallMs": 227.00329999999667
+      },
+      "bun": {
+        "html": "<div class=\"border\"><label>value: <output>0</output></label></div>",
+        "n": 10000,
+        "checksum": 688890,
+        "create": 0.37519999999999243,
+        "render": 5.445000000000007,
+        "sameChecksum": true,
+        "wallMs": 166.4783000000025
+      },
+      "node": {
+        "html": "<div class=\"border\"><label>value: <output>0</output></label></div>",
+        "n": 10000,
+        "checksum": 688890,
+        "create": 0.14100000000000534,
+        "render": 4.161699999999996,
+        "sameChecksum": true,
+        "wallMs": 143.03399999999965
+      },
+      "verified": true
+    },
+    {
+      "name": "17-render-props",
+      "file": "17-render-props.jsx",
+      "loc": 15,
+      "compile": {
+        "ok": true,
+        "wallMs": 511.3663000000015,
+        "parseMs": 67,
+        "irMs": 112,
+        "cMs": 59,
+        "totalMs": 434,
+        "cKB": 580.48828125
+      },
+      "gcc": {
+        "ok": true,
+        "ms": 7911.3271,
+        "binKB": 355.234375
+      },
+      "nodeSrc": "u:\\Users\\source\\hoyst\\porffor\\bench\\jsx\\.build\\17-render-props.mjs",
+      "porffor": {
+        "html": "<section><ul><li>0</li><li>0</li><li>0</li><li>0</li></ul><div><span>0,1</span></div></section>",
+        "n": 10000,
+        "checksum": 144632,
+        "create": 3.073330999999996,
+        "render": 40.37258100000001,
+        "sameChecksum": true,
+        "wallMs": 448.722299999994
+      },
+      "bun": {
+        "html": "<section><ul><li>0</li><li>0</li><li>0</li><li>0</li></ul><div><span>0,1</span></div></section>",
+        "n": 10000,
+        "checksum": 144632,
+        "create": 2.4132000000000033,
+        "render": 9.26830000000001,
+        "sameChecksum": true,
+        "wallMs": 212.39459999999963
+      },
+      "node": {
+        "html": "<section><ul><li>0</li><li>0</li><li>0</li><li>0</li></ul><div><span>0,1</span></div></section>",
+        "n": 10000,
+        "checksum": 144632,
+        "create": 0.5741999999999905,
+        "render": 10.203900000000004,
+        "sameChecksum": true,
+        "wallMs": 210.17799999999988
+      },
+      "verified": true
+    },
+    {
+      "name": "18-context-theme",
+      "file": "18-context-theme.jsx",
+      "loc": 26,
+      "compile": {
+        "ok": true,
+        "wallMs": 491.34330000000045,
+        "parseMs": 66,
+        "irMs": 108,
+        "cMs": 50,
+        "totalMs": 427,
+        "cKB": 508.8916015625
+      },
+      "gcc": {
+        "ok": true,
+        "ms": 7042.518499999998,
+        "binKB": 322.1171875
+      },
+      "nodeSrc": "u:\\Users\\source\\hoyst\\porffor\\bench\\jsx\\.build\\18-context-theme.mjs",
+      "porffor": {
+        "html": "<div><button class=\"btn-light\">a</button><button class=\"btn-light\">b</button></div>",
+        "n": 10000,
+        "checksum": 820000,
+        "create": 1.2028269999999992,
+        "render": 20.720166000000006,
+        "sameChecksum": true,
+        "wallMs": 277.8021000000008
+      },
+      "bun": {
+        "html": "<div><button class=\"btn-light\">a</button><button class=\"btn-light\">b</button></div>",
+        "n": 10000,
+        "checksum": 820000,
+        "create": 0.2984000000000009,
+        "render": 6.275300000000001,
+        "sameChecksum": true,
+        "wallMs": 183.1125000000029
+      },
+      "node": {
+        "html": "<div><button class=\"btn-light\">a</button><button class=\"btn-light\">b</button></div>",
+        "n": 10000,
+        "checksum": 820000,
+        "create": 0.23329999999999984,
+        "render": 4.613299999999995,
+        "sameChecksum": true,
+        "wallMs": 148.41389999999956
+      },
+      "verified": true
+    },
+    {
+      "name": "19-memoized",
+      "file": "19-memoized.jsx",
+      "loc": 29,
+      "compile": {
+        "ok": true,
+        "wallMs": 515.0833999999995,
+        "parseMs": 69,
+        "irMs": 105,
+        "cMs": 48,
+        "totalMs": 427,
+        "cKB": 510.919921875
+      },
+      "gcc": {
+        "ok": true,
+        "ms": 7358.1810000000005,
+        "binKB": 322.28125
+      },
+      "nodeSrc": "u:\\Users\\source\\hoyst\\porffor\\bench\\jsx\\.build\\19-memoized.mjs",
+      "porffor": {
+        "html": "<table><tbody><tr><td>0</td><td>0</td></tr><tr><td>3</td><td>6</td></tr><tr><td>5</td><td>10</td></tr></tbody></table>",
+        "n": 10000,
+        "checksum": 181247,
+        "create": 4.063189000000023,
+        "render": 50.42547400000001,
+        "sameChecksum": true,
+        "wallMs": 561.840200000006
+      },
+      "bun": {
+        "html": "<table><tbody><tr><td>0</td><td>0</td></tr><tr><td>3</td><td>6</td></tr><tr><td>5</td><td>10</td></tr></tbody></table>",
+        "n": 10000,
+        "checksum": 181247,
+        "create": 0.955299999999994,
+        "render": 14.825700000000012,
+        "sameChecksum": true,
+        "wallMs": 245.0795999999973
+      },
+      "node": {
+        "html": "<table><tbody><tr><td>0</td><td>0</td></tr><tr><td>3</td><td>6</td></tr><tr><td>5</td><td>10</td></tr></tbody></table>",
+        "n": 10000,
+        "checksum": 181247,
+        "create": 0.5237000000000052,
+        "render": 9.624499999999998,
+        "sameChecksum": true,
+        "wallMs": 192.15409999999974
+      },
+      "verified": true
+    },
+    {
+      "name": "20-form-inputs",
+      "file": "20-form-inputs.jsx",
+      "loc": 19,
+      "compile": {
+        "ok": true,
+        "wallMs": 498.75940000000264,
+        "parseMs": 73,
+        "irMs": 112,
+        "cMs": 46,
+        "totalMs": 429,
+        "cKB": 513.6650390625
+      },
+      "gcc": {
+        "ok": true,
+        "ms": 7285.626400000001,
+        "binKB": 325.78125
+      },
+      "nodeSrc": "u:\\Users\\source\\hoyst\\porffor\\bench\\jsx\\.build\\20-form-inputs.mjs",
+      "porffor": {
+        "html": "<form action=\"/submit\" method=\"post\"><label for=\"name\">Name</label><input id=\"name\" type=\"text\" value=\"user0\" required><input type=\"checkbox\" checked disabled><select value=\"0\"><option value=\"0\">zero</option><option value=\"1\">one</option><option value=\"2\">two</option></select><textarea rows=\"3\">note 0</textarea><button type=\"submit\" disabled>Send</button></form>",
+        "n": 5000,
+        "checksum": 776783,
+        "create": 10.211277000000052,
+        "render": 50.720147,
+        "sameChecksum": true,
+        "wallMs": 614.5629000000044
+      },
+      "bun": {
+        "html": "<form action=\"/submit\" method=\"post\"><label for=\"name\">Name</label><input id=\"name\" type=\"text\" value=\"user0\" required><input type=\"checkbox\" checked disabled><select value=\"0\"><option value=\"0\">zero</option><option value=\"1\">one</option><option value=\"2\">two</option></select><textarea rows=\"3\">note 0</textarea><button type=\"submit\" disabled>Send</button></form>",
+        "n": 5000,
+        "checksum": 776783,
+        "create": 3.925600000000003,
+        "render": 10.939999999999998,
+        "sameChecksum": true,
+        "wallMs": 221.92399999999907
+      },
+      "node": {
+        "html": "<form action=\"/submit\" method=\"post\"><label for=\"name\">Name</label><input id=\"name\" type=\"text\" value=\"user0\" required><input type=\"checkbox\" checked disabled><select value=\"0\"><option value=\"0\">zero</option><option value=\"1\">one</option><option value=\"2\">two</option></select><textarea rows=\"3\">note 0</textarea><button type=\"submit\" disabled>Send</button></form>",
+        "n": 5000,
+        "checksum": 776783,
+        "create": 3.136499999999984,
+        "render": 8.481200000000001,
+        "sameChecksum": true,
+        "wallMs": 233.85929999999644
+      },
+      "verified": true
+    },
+    {
+      "name": "21-entities-escaping",
+      "file": "21-entities-escaping.jsx",
+      "loc": 12,
+      "compile": {
+        "ok": true,
+        "wallMs": 510.18009999999776,
+        "parseMs": 69,
+        "irMs": 105,
+        "cMs": 48,
+        "totalMs": 426,
+        "cKB": 504.4052734375
+      },
+      "gcc": {
+        "ok": true,
+        "ms": 7247.3606,
+        "binKB": 317.8046875
+      },
+      "nodeSrc": "u:\\Users\\source\\hoyst\\porffor\\bench\\jsx\\.build\\21-entities-escaping.mjs",
+      "porffor": {
+        "html": "<div title=\"fish &amp; chips\"><p>© 2026 — café &lt;tag&gt; © ☺ done</p><p>&lt;script&gt;alert(0)&lt;/script&gt; &amp; \"quotes\"</p><input value=\"&lt;script>alert(0)&lt;/script> &amp; &quot;quotes&quot;\"></div>",
+        "n": 10000,
+        "checksum": 137774,
+        "create": 5.123360000000005,
+        "render": 46.982552,
+        "sameChecksum": true,
+        "wallMs": 520.3132999999943
+      },
+      "bun": {
+        "html": "<div title=\"fish &amp; chips\"><p>© 2026 — café &lt;tag&gt; © ☺ done</p><p>&lt;script&gt;alert(0)&lt;/script&gt; &amp; \"quotes\"</p><input value=\"&lt;script>alert(0)&lt;/script> &amp; &quot;quotes&quot;\"></div>",
+        "n": 10000,
+        "checksum": 137774,
+        "create": 1.9861999999999966,
+        "render": 12.7881,
+        "sameChecksum": true,
+        "wallMs": 222.828600000008
+      },
+      "node": {
+        "html": "<div title=\"fish &amp; chips\"><p>© 2026 — café &lt;tag&gt; © ☺ done</p><p>&lt;script&gt;alert(0)&lt;/script&gt; &amp; \"quotes\"</p><input value=\"&lt;script>alert(0)&lt;/script> &amp; &quot;quotes&quot;\"></div>",
+        "n": 10000,
+        "checksum": 137774,
+        "create": 0.5966999999999985,
+        "render": 17.427699999999987,
+        "sameChecksum": true,
+        "wallMs": 251.02050000001327
+      },
+      "verified": true
+    },
+    {
+      "name": "22-recursive-tree",
+      "file": "22-recursive-tree.jsx",
+      "loc": 16,
+      "compile": {
+        "ok": true,
+        "wallMs": 516.6752000000015,
+        "parseMs": 67,
+        "irMs": 106,
+        "cMs": 54,
+        "totalMs": 433,
+        "cKB": 507.6015625
+      },
+      "gcc": {
+        "ok": true,
+        "ms": 7232.3289,
+        "binKB": 317.8515625
+      },
+      "nodeSrc": "u:\\Users\\source\\hoyst\\porffor\\bench\\jsx\\.build\\22-recursive-tree.mjs",
+      "porffor": {
+        "html": "<div class=\"node d5\"><span>1</span><div class=\"node d4\"><span>2</span><div class=\"node d3\"><span>4</span><div class=\"node d2\"><span>8</span><div class=\"node d1\"><span>16</span><div class=\"node d0\"><span>32</span></div><div class=\"node d0\"><span>33</span></div></div><div class=\"node d1\"><span>17</span><div class=\"node d0\"><span>34</span></div><div class=\"node d0\"><span>35</span></div></div></div><div class=\"node d2\"><span>9</span><div class=\"node d1\"><span>18</span><div class=\"node d0\"><span>36</span></div><div class=\"node d0\"><span>37</span></div></div><div class=\"node d1\"><span>19</span><div class=\"node d0\"><span>38</span></div><div class=\"node d0\"><span>39</span></div></div></div></div><div class=\"node d3\"><span>5</span><div class=\"node d2\"><span>10</span><div class=\"node d1\"><span>20</span><div class=\"node d0\"><span>40</span></div><div class=\"node d0\"><span>41</span></div></div><div class=\"node d1\"><span>21</span><div class=\"node d0\"><span>42</span></div><div class=\"node d0\"><span>43</span></div></div></div><div class=\"node d2\"><span>11</span><div class=\"node d1\"><span>22</span><div class=\"node d0\"><span>44</span></div><div class=\"node d0\"><span>45</span></div></div><div class=\"node d1\"><span>23</span><div class=\"node d0\"><span>46</span></div><div class=\"node d0\"><span>47</span></div></div></div></div></div><div class=\"node d4\"><span>3</span><div class=\"node d3\"><span>6</span><div class=\"node d2\"><span>12</span><div class=\"node d1\"><span>24</span><div class=\"node d0\"><span>48</span></div><div class=\"node d0\"><span>49</span></div></div><div class=\"node d1\"><span>25</span><div class=\"node d0\"><span>50</span></div><div class=\"node d0\"><span>51</span></div></div></div><div class=\"node d2\"><span>13</span><div class=\"node d1\"><span>26</span><div class=\"node d0\"><span>52</span></div><div class=\"node d0\"><span>53</span></div></div><div class=\"node d1\"><span>27</span><div class=\"node d0\"><span>54</span></div><div class=\"node d0\"><span>55</span></div></div></div></div><div class=\"node d3\"><span>7</span><div class=\"node d2\"><span>14</span><div class=\"node d1\"><span>28</span><div class=\"node d0\"><span>56</span></div><div class=\"node d0\"><span>57</span></div></div><div class=\"node d1\"><span>29</span><div class=\"node d0\"><span>58</span></div><div class=\"node d0\"><span>59</span></div></div></div><div class=\"node d2\"><span>15</span><div class=\"node d1\"><span>30</span><div class=\"node d0\"><span>60</span></div><div class=\"node d0\"><span>61</span></div></div><div class=\"node d1\"><span>31</span><div class=\"node d0\"><span>62</span></div><div class=\"node d0\"><span>63</span></div></div></div></div></div></div>",
+        "n": 500,
+        "checksum": 386029,
+        "create": 0.049419000000000324,
+        "render": 39.178431,
+        "sameChecksum": true,
+        "wallMs": 390.3892000000051
+      },
+      "bun": {
+        "html": "<div class=\"node d5\"><span>1</span><div class=\"node d4\"><span>2</span><div class=\"node d3\"><span>4</span><div class=\"node d2\"><span>8</span><div class=\"node d1\"><span>16</span><div class=\"node d0\"><span>32</span></div><div class=\"node d0\"><span>33</span></div></div><div class=\"node d1\"><span>17</span><div class=\"node d0\"><span>34</span></div><div class=\"node d0\"><span>35</span></div></div></div><div class=\"node d2\"><span>9</span><div class=\"node d1\"><span>18</span><div class=\"node d0\"><span>36</span></div><div class=\"node d0\"><span>37</span></div></div><div class=\"node d1\"><span>19</span><div class=\"node d0\"><span>38</span></div><div class=\"node d0\"><span>39</span></div></div></div></div><div class=\"node d3\"><span>5</span><div class=\"node d2\"><span>10</span><div class=\"node d1\"><span>20</span><div class=\"node d0\"><span>40</span></div><div class=\"node d0\"><span>41</span></div></div><div class=\"node d1\"><span>21</span><div class=\"node d0\"><span>42</span></div><div class=\"node d0\"><span>43</span></div></div></div><div class=\"node d2\"><span>11</span><div class=\"node d1\"><span>22</span><div class=\"node d0\"><span>44</span></div><div class=\"node d0\"><span>45</span></div></div><div class=\"node d1\"><span>23</span><div class=\"node d0\"><span>46</span></div><div class=\"node d0\"><span>47</span></div></div></div></div></div><div class=\"node d4\"><span>3</span><div class=\"node d3\"><span>6</span><div class=\"node d2\"><span>12</span><div class=\"node d1\"><span>24</span><div class=\"node d0\"><span>48</span></div><div class=\"node d0\"><span>49</span></div></div><div class=\"node d1\"><span>25</span><div class=\"node d0\"><span>50</span></div><div class=\"node d0\"><span>51</span></div></div></div><div class=\"node d2\"><span>13</span><div class=\"node d1\"><span>26</span><div class=\"node d0\"><span>52</span></div><div class=\"node d0\"><span>53</span></div></div><div class=\"node d1\"><span>27</span><div class=\"node d0\"><span>54</span></div><div class=\"node d0\"><span>55</span></div></div></div></div><div class=\"node d3\"><span>7</span><div class=\"node d2\"><span>14</span><div class=\"node d1\"><span>28</span><div class=\"node d0\"><span>56</span></div><div class=\"node d0\"><span>57</span></div></div><div class=\"node d1\"><span>29</span><div class=\"node d0\"><span>58</span></div><div class=\"node d0\"><span>59</span></div></div></div><div class=\"node d2\"><span>15</span><div class=\"node d1\"><span>30</span><div class=\"node d0\"><span>60</span></div><div class=\"node d0\"><span>61</span></div></div><div class=\"node d1\"><span>31</span><div class=\"node d0\"><span>62</span></div><div class=\"node d0\"><span>63</span></div></div></div></div></div></div>",
+        "n": 500,
+        "checksum": 386029,
+        "create": 0.022999999999996135,
+        "render": 13.219000000000008,
+        "sameChecksum": true,
+        "wallMs": 217.10540000000037
+      },
+      "node": {
+        "html": "<div class=\"node d5\"><span>1</span><div class=\"node d4\"><span>2</span><div class=\"node d3\"><span>4</span><div class=\"node d2\"><span>8</span><div class=\"node d1\"><span>16</span><div class=\"node d0\"><span>32</span></div><div class=\"node d0\"><span>33</span></div></div><div class=\"node d1\"><span>17</span><div class=\"node d0\"><span>34</span></div><div class=\"node d0\"><span>35</span></div></div></div><div class=\"node d2\"><span>9</span><div class=\"node d1\"><span>18</span><div class=\"node d0\"><span>36</span></div><div class=\"node d0\"><span>37</span></div></div><div class=\"node d1\"><span>19</span><div class=\"node d0\"><span>38</span></div><div class=\"node d0\"><span>39</span></div></div></div></div><div class=\"node d3\"><span>5</span><div class=\"node d2\"><span>10</span><div class=\"node d1\"><span>20</span><div class=\"node d0\"><span>40</span></div><div class=\"node d0\"><span>41</span></div></div><div class=\"node d1\"><span>21</span><div class=\"node d0\"><span>42</span></div><div class=\"node d0\"><span>43</span></div></div></div><div class=\"node d2\"><span>11</span><div class=\"node d1\"><span>22</span><div class=\"node d0\"><span>44</span></div><div class=\"node d0\"><span>45</span></div></div><div class=\"node d1\"><span>23</span><div class=\"node d0\"><span>46</span></div><div class=\"node d0\"><span>47</span></div></div></div></div></div><div class=\"node d4\"><span>3</span><div class=\"node d3\"><span>6</span><div class=\"node d2\"><span>12</span><div class=\"node d1\"><span>24</span><div class=\"node d0\"><span>48</span></div><div class=\"node d0\"><span>49</span></div></div><div class=\"node d1\"><span>25</span><div class=\"node d0\"><span>50</span></div><div class=\"node d0\"><span>51</span></div></div></div><div class=\"node d2\"><span>13</span><div class=\"node d1\"><span>26</span><div class=\"node d0\"><span>52</span></div><div class=\"node d0\"><span>53</span></div></div><div class=\"node d1\"><span>27</span><div class=\"node d0\"><span>54</span></div><div class=\"node d0\"><span>55</span></div></div></div></div><div class=\"node d3\"><span>7</span><div class=\"node d2\"><span>14</span><div class=\"node d1\"><span>28</span><div class=\"node d0\"><span>56</span></div><div class=\"node d0\"><span>57</span></div></div><div class=\"node d1\"><span>29</span><div class=\"node d0\"><span>58</span></div><div class=\"node d0\"><span>59</span></div></div></div><div class=\"node d2\"><span>15</span><div class=\"node d1\"><span>30</span><div class=\"node d0\"><span>60</span></div><div class=\"node d0\"><span>61</span></div></div><div class=\"node d1\"><span>31</span><div class=\"node d0\"><span>62</span></div><div class=\"node d0\"><span>63</span></div></div></div></div></div></div>",
+        "n": 500,
+        "checksum": 386029,
+        "create": 0.015399999999999636,
+        "render": 8.4225,
+        "sameChecksum": true,
+        "wallMs": 149.16999999999825
+      },
+      "verified": true
+    },
+    {
+      "name": "23-large-list",
+      "file": "23-large-list.jsx",
+      "loc": 19,
+      "compile": {
+        "ok": true,
+        "wallMs": 528.2142000000022,
+        "parseMs": 70,
+        "irMs": 126,
+        "cMs": 52,
+        "totalMs": 458,
+        "cKB": 521.8369140625
+      },
+      "gcc": {
+        "ok": true,
+        "ms": 7262.195500000002,
+        "binKB": 330.9140625
+      },
+      "nodeSrc": "u:\\Users\\source\\hoyst\\porffor\\bench\\jsx\\.build\\23-large-list.mjs",
+      "porffor": {
+        "html": "<ul><li class=\"even\">item 0</li><li class=\"odd\">item 1</li><li class=\"even\">item 2</li><li class=\"odd\">item 3</li><li class=\"even\">item 4</li><li class=\"odd\">item 5</li><li class=\"even\">item 6</li><li class=\"odd\">item 7</li><li class=\"even\">item 8</li><li class=\"odd\">item 9</li><li class=\"even\">item 10</li><li class=\"odd\">item 11</li><li class=\"even\">item 12</li><li class=\"odd\">item 13</li><li class=\"even\">item 14</li><li class=\"odd\">item 15</li><li class=\"even\">item 16</li><li class=\"odd\">item 17</li><li class=\"even\">item 18</li><li class=\"odd\">item 19</li><li class=\"even\">item 20</li><li class=\"odd\">item 21</li><li class=\"even\">item 22</li><li class=\"odd\">item 23</li><li class=\"even\">item 24</li><li class=\"odd\">item 25</li><li class=\"even\">item 26</li><li class=\"odd\">item 27</li><li class=\"even\">item 28</li><li class=\"odd\">item 29</li><li class=\"even\">item 30</li><li class=\"odd\">item 31</li><li class=\"even\">item 32</li><li class=\"odd\">item 33</li><li class=\"even\">item 34</li><li class=\"odd\">item 35</li><li class=\"even\">item 36</li><li class=\"odd\">item 37</li><li class=\"even\">item 38</li><li class=\"odd\">item 39</li><li class=\"even\">item 40</li><li class=\"odd\">item 41</li><li class=\"even\">item 42</li><li class=\"odd\">item 43</li><li class=\"even\">item 44</li><li class=\"odd\">item 45</li><li class=\"even\">item 46</li><li class=\"odd\">item 47</li><li class=\"even\">item 48</li><li class=\"odd\">item 49</li><li class=\"even\">item 50</li><li class=\"odd\">item 51</li><li class=\"even\">item 52</li><li class=\"odd\">item 53</li><li class=\"even\">item 54</li><li class=\"odd\">item 55</li><li class=\"even\">item 56</li><li class=\"odd\">item 57</li><li class=\"even\">item 58</li><li class=\"odd\">item 59</li><li class=\"even\">item 60</li><li class=\"odd\">item 61</li><li class=\"even\">item 62</li><li class=\"odd\">item 63</li><li class=\"even\">item 64</li><li class=\"odd\">item 65</li><li class=\"even\">item 66</li><li class=\"odd\">item 67</li><li class=\"even\">item 68</li><li class=\"odd\">item 69</li><li class=\"even\">item 70</li><li class=\"odd\">item 71</li><li class=\"even\">item 72</li><li class=\"odd\">item 73</li><li class=\"even\">item 74</li><li class=\"odd\">item 75</li><li class=\"even\">item 76</li><li class=\"odd\">item 77</li><li class=\"even\">item 78</li><li class=\"odd\">item 79</li><li class=\"even\">item 80</li><li class=\"odd\">item 81</li><li class=\"even\">item 82</li><li class=\"odd\">item 83</li><li class=\"even\">item 84</li><li class=\"odd\">item 85</li><li class=\"even\">item 86</li><li class=\"odd\">item 87</li><li class=\"even\">item 88</li><li class=\"odd\">item 89</li><li class=\"even\">item 90</li><li class=\"odd\">item 91</li><li class=\"even\">item 92</li><li class=\"odd\">item 93</li><li class=\"even\">item 94</li><li class=\"odd\">item 95</li><li class=\"even\">item 96</li><li class=\"odd\">item 97</li><li class=\"even\">item 98</li><li class=\"odd\">item 99</li><li class=\"even\">item 100</li><li class=\"odd\">item 101</li><li class=\"even\">item 102</li><li class=\"odd\">item 103</li><li class=\"even\">item 104</li><li class=\"odd\">item 105</li><li class=\"even\">item 106</li><li class=\"odd\">item 107</li><li class=\"even\">item 108</li><li class=\"odd\">item 109</li><li class=\"even\">item 110</li><li class=\"odd\">item 111</li><li class=\"even\">item 112</li><li class=\"odd\">item 113</li><li class=\"even\">item 114</li><li class=\"odd\">item 115</li><li class=\"even\">item 116</li><li class=\"odd\">item 117</li><li class=\"even\">item 118</li><li class=\"odd\">item 119</li><li class=\"even\">item 120</li><li class=\"odd\">item 121</li><li class=\"even\">item 122</li><li class=\"odd\">item 123</li><li class=\"even\">item 124</li><li class=\"odd\">item 125</li><li class=\"even\">item 126</li><li class=\"odd\">item 127</li><li class=\"even\">item 128</li><li class=\"odd\">item 129</li><li class=\"even\">item 130</li><li class=\"odd\">item 131</li><li class=\"even\">item 132</li><li class=\"odd\">item 133</li><li class=\"even\">item 134</li><li class=\"odd\">item 135</li><li class=\"even\">item 136</li><li class=\"odd\">item 137</li><li class=\"even\">item 138</li><li class=\"odd\">item 139</li><li class=\"even\">item 140</li><li class=\"odd\">item 141</li><li class=\"even\">item 142</li><li class=\"odd\">item 143</li><li class=\"even\">item 144</li><li class=\"odd\">item 145</li><li class=\"even\">item 146</li><li class=\"odd\">item 147</li><li class=\"even\">item 148</li><li class=\"odd\">item 149</li><li class=\"even\">item 150</li><li class=\"odd\">item 151</li><li class=\"even\">item 152</li><li class=\"odd\">item 153</li><li class=\"even\">item 154</li><li class=\"odd\">item 155</li><li class=\"even\">item 156</li><li class=\"odd\">item 157</li><li class=\"even\">item 158</li><li class=\"odd\">item 159</li><li class=\"even\">item 160</li><li class=\"odd\">item 161</li><li class=\"even\">item 162</li><li class=\"odd\">item 163</li><li class=\"even\">item 164</li><li class=\"odd\">item 165</li><li class=\"even\">item 166</li><li class=\"odd\">item 167</li><li class=\"even\">item 168</li><li class=\"odd\">item 169</li><li class=\"even\">item 170</li><li class=\"odd\">item 171</li><li class=\"even\">item 172</li><li class=\"odd\">item 173</li><li class=\"even\">item 174</li><li class=\"odd\">item 175</li><li class=\"even\">item 176</li><li class=\"odd\">item 177</li><li class=\"even\">item 178</li><li class=\"odd\">item 179</li><li class=\"even\">item 180</li><li class=\"odd\">item 181</li><li class=\"even\">item 182</li><li class=\"odd\">item 183</li><li class=\"even\">item 184</li><li class=\"odd\">item 185</li><li class=\"even\">item 186</li><li class=\"odd\">item 187</li><li class=\"even\">item 188</li><li class=\"odd\">item 189</li><li class=\"even\">item 190</li><li class=\"odd\">item 191</li><li class=\"even\">item 192</li><li class=\"odd\">item 193</li><li class=\"even\">item 194</li><li class=\"odd\">item 195</li><li class=\"even\">item 196</li><li class=\"odd\">item 197</li><li class=\"even\">item 198</li><li class=\"odd\">item 199</li><li class=\"even\">item 200</li><li class=\"odd\">item 201</li><li class=\"even\">item 202</li><li class=\"odd\">item 203</li><li class=\"even\">item 204</li><li class=\"odd\">item 205</li><li class=\"even\">item 206</li><li class=\"odd\">item 207</li><li class=\"even\">item 208</li><li class=\"odd\">item 209</li><li class=\"even\">item 210</li><li class=\"odd\">item 211</li><li class=\"even\">item 212</li><li class=\"odd\">item 213</li><li class=\"even\">item 214</li><li class=\"odd\">item 215</li><li class=\"even\">item 216</li><li class=\"odd\">item 217</li><li class=\"even\">item 218</li><li class=\"odd\">item 219</li><li class=\"even\">item 220</li><li class=\"odd\">item 221</li><li class=\"even\">item 222</li><li class=\"odd\">item 223</li><li class=\"even\">item 224</li><li class=\"odd\">item 225</li><li class=\"even\">item 226</li><li class=\"odd\">item 227</li><li class=\"even\">item 228</li><li class=\"odd\">item 229</li><li class=\"even\">item 230</li><li class=\"odd\">item 231</li><li class=\"even\">item 232</li><li class=\"odd\">item 233</li><li class=\"even\">item 234</li><li class=\"odd\">item 235</li><li class=\"even\">item 236</li><li class=\"odd\">item 237</li><li class=\"even\">item 238</li><li class=\"odd\">item 239</li><li class=\"even\">item 240</li><li class=\"odd\">item 241</li><li class=\"even\">item 242</li><li class=\"odd\">item 243</li><li class=\"even\">item 244</li><li class=\"odd\">item 245</li><li class=\"even\">item 246</li><li class=\"odd\">item 247</li><li class=\"even\">item 248</li><li class=\"odd\">item 249</li><li class=\"even\">item 250</li><li class=\"odd\">item 251</li><li class=\"even\">item 252</li><li class=\"odd\">item 253</li><li class=\"even\">item 254</li><li class=\"odd\">item 255</li><li class=\"even\">item 256</li><li class=\"odd\">item 257</li><li class=\"even\">item 258</li><li class=\"odd\">item 259</li><li class=\"even\">item 260</li><li class=\"odd\">item 261</li><li class=\"even\">item 262</li><li class=\"odd\">item 263</li><li class=\"even\">item 264</li><li class=\"odd\">item 265</li><li class=\"even\">item 266</li><li class=\"odd\">item 267</li><li class=\"even\">item 268</li><li class=\"odd\">item 269</li><li class=\"even\">item 270</li><li class=\"odd\">item 271</li><li class=\"even\">item 272</li><li class=\"odd\">item 273</li><li class=\"even\">item 274</li><li class=\"odd\">item 275</li><li class=\"even\">item 276</li><li class=\"odd\">item 277</li><li class=\"even\">item 278</li><li class=\"odd\">item 279</li><li class=\"even\">item 280</li><li class=\"odd\">item 281</li><li class=\"even\">item 282</li><li class=\"odd\">item 283</li><li class=\"even\">item 284</li><li class=\"odd\">item 285</li><li class=\"even\">item 286</li><li class=\"odd\">item 287</li><li class=\"even\">item 288</li><li class=\"odd\">item 289</li><li class=\"even\">item 290</li><li class=\"odd\">item 291</li><li class=\"even\">item 292</li><li class=\"odd\">item 293</li><li class=\"even\">item 294</li><li class=\"odd\">item 295</li><li class=\"even\">item 296</li><li class=\"odd\">item 297</li><li class=\"even\">item 298</li><li class=\"odd\">item 299</li><li class=\"even\">item 300</li><li class=\"odd\">item 301</li><li class=\"even\">item 302</li><li class=\"odd\">item 303</li><li class=\"even\">item 304</li><li class=\"odd\">item 305</li><li class=\"even\">item 306</li><li class=\"odd\">item 307</li><li class=\"even\">item 308</li><li class=\"odd\">item 309</li><li class=\"even\">item 310</li><li class=\"odd\">item 311</li><li class=\"even\">item 312</li><li class=\"odd\">item 313</li><li class=\"even\">item 314</li><li class=\"odd\">item 315</li><li class=\"even\">item 316</li><li class=\"odd\">item 317</li><li class=\"even\">item 318</li><li class=\"odd\">item 319</li><li class=\"even\">item 320</li><li class=\"odd\">item 321</li><li class=\"even\">item 322</li><li class=\"odd\">item 323</li><li class=\"even\">item 324</li><li class=\"odd\">item 325</li><li class=\"even\">item 326</li><li class=\"odd\">item 327</li><li class=\"even\">item 328</li><li class=\"odd\">item 329</li><li class=\"even\">item 330</li><li class=\"odd\">item 331</li><li class=\"even\">item 332</li><li class=\"odd\">item 333</li><li class=\"even\">item 334</li><li class=\"odd\">item 335</li><li class=\"even\">item 336</li><li class=\"odd\">item 337</li><li class=\"even\">item 338</li><li class=\"odd\">item 339</li><li class=\"even\">item 340</li><li class=\"odd\">item 341</li><li class=\"even\">item 342</li><li class=\"odd\">item 343</li><li class=\"even\">item 344</li><li class=\"odd\">item 345</li><li class=\"even\">item 346</li><li class=\"odd\">item 347</li><li class=\"even\">item 348</li><li class=\"odd\">item 349</li><li class=\"even\">item 350</li><li class=\"odd\">item 351</li><li class=\"even\">item 352</li><li class=\"odd\">item 353</li><li class=\"even\">item 354</li><li class=\"odd\">item 355</li><li class=\"even\">item 356</li><li class=\"odd\">item 357</li><li class=\"even\">item 358</li><li class=\"odd\">item 359</li><li class=\"even\">item 360</li><li class=\"odd\">item 361</li><li class=\"even\">item 362</li><li class=\"odd\">item 363</li><li class=\"even\">item 364</li><li class=\"odd\">item 365</li><li class=\"even\">item 366</li><li class=\"odd\">item 367</li><li class=\"even\">item 368</li><li class=\"odd\">item 369</li><li class=\"even\">item 370</li><li class=\"odd\">item 371</li><li class=\"even\">item 372</li><li class=\"odd\">item 373</li><li class=\"even\">item 374</li><li class=\"odd\">item 375</li><li class=\"even\">item 376</li><li class=\"odd\">item 377</li><li class=\"even\">item 378</li><li class=\"odd\">item 379</li><li class=\"even\">item 380</li><li class=\"odd\">item 381</li><li class=\"even\">item 382</li><li class=\"odd\">item 383</li><li class=\"even\">item 384</li><li class=\"odd\">item 385</li><li class=\"even\">item 386</li><li class=\"odd\">item 387</li><li class=\"even\">item 388</li><li class=\"odd\">item 389</li><li class=\"even\">item 390</li><li class=\"odd\">item 391</li><li class=\"even\">item 392</li><li class=\"odd\">item 393</li><li class=\"even\">item 394</li><li class=\"odd\">item 395</li><li class=\"even\">item 396</li><li class=\"odd\">item 397</li><li class=\"even\">item 398</li><li class=\"odd\">item 399</li><li class=\"even\">item 400</li><li class=\"odd\">item 401</li><li class=\"even\">item 402</li><li class=\"odd\">item 403</li><li class=\"even\">item 404</li><li class=\"odd\">item 405</li><li class=\"even\">item 406</li><li class=\"odd\">item 407</li><li class=\"even\">item 408</li><li class=\"odd\">item 409</li><li class=\"even\">item 410</li><li class=\"odd\">item 411</li><li class=\"even\">item 412</li><li class=\"odd\">item 413</li><li class=\"even\">item 414</li><li class=\"odd\">item 415</li><li class=\"even\">item 416</li><li class=\"odd\">item 417</li><li class=\"even\">item 418</li><li class=\"odd\">item 419</li><li class=\"even\">item 420</li><li class=\"odd\">item 421</li><li class=\"even\">item 422</li><li class=\"odd\">item 423</li><li class=\"even\">item 424</li><li class=\"odd\">item 425</li><li class=\"even\">item 426</li><li class=\"odd\">item 427</li><li class=\"even\">item 428</li><li class=\"odd\">item 429</li><li class=\"even\">item 430</li><li class=\"odd\">item 431</li><li class=\"even\">item 432</li><li class=\"odd\">item 433</li><li class=\"even\">item 434</li><li class=\"odd\">item 435</li><li class=\"even\">item 436</li><li class=\"odd\">item 437</li><li class=\"even\">item 438</li><li class=\"odd\">item 439</li><li class=\"even\">item 440</li><li class=\"odd\">item 441</li><li class=\"even\">item 442</li><li class=\"odd\">item 443</li><li class=\"even\">item 444</li><li class=\"odd\">item 445</li><li class=\"even\">item 446</li><li class=\"odd\">item 447</li><li class=\"even\">item 448</li><li class=\"odd\">item 449</li><li class=\"even\">item 450</li><li class=\"odd\">item 451</li><li class=\"even\">item 452</li><li class=\"odd\">item 453</li><li class=\"even\">item 454</li><li class=\"odd\">item 455</li><li class=\"even\">item 456</li><li class=\"odd\">item 457</li><li class=\"even\">item 458</li><li class=\"odd\">item 459</li><li class=\"even\">item 460</li><li class=\"odd\">item 461</li><li class=\"even\">item 462</li><li class=\"odd\">item 463</li><li class=\"even\">item 464</li><li class=\"odd\">item 465</li><li class=\"even\">item 466</li><li class=\"odd\">item 467</li><li class=\"even\">item 468</li><li class=\"odd\">item 469</li><li class=\"even\">item 470</li><li class=\"odd\">item 471</li><li class=\"even\">item 472</li><li class=\"odd\">item 473</li><li class=\"even\">item 474</li><li class=\"odd\">item 475</li><li class=\"even\">item 476</li><li class=\"odd\">item 477</li><li class=\"even\">item 478</li><li class=\"odd\">item 479</li><li class=\"even\">item 480</li><li class=\"odd\">item 481</li><li class=\"even\">item 482</li><li class=\"odd\">item 483</li><li class=\"even\">item 484</li><li class=\"odd\">item 485</li><li class=\"even\">item 486</li><li class=\"odd\">item 487</li><li class=\"even\">item 488</li><li class=\"odd\">item 489</li><li class=\"even\">item 490</li><li class=\"odd\">item 491</li><li class=\"even\">item 492</li><li class=\"odd\">item 493</li><li class=\"even\">item 494</li><li class=\"odd\">item 495</li><li class=\"even\">item 496</li><li class=\"odd\">item 497</li><li class=\"even\">item 498</li><li class=\"odd\">item 499</li></ul>",
+        "n": 40,
+        "checksum": 587085,
+        "create": 2.3731170000000006,
+        "render": 20.612317999999988,
+        "sameChecksum": true,
+        "wallMs": 287.6564999999973
+      },
+      "bun": {
+        "html": "<ul><li class=\"even\">item 0</li><li class=\"odd\">item 1</li><li class=\"even\">item 2</li><li class=\"odd\">item 3</li><li class=\"even\">item 4</li><li class=\"odd\">item 5</li><li class=\"even\">item 6</li><li class=\"odd\">item 7</li><li class=\"even\">item 8</li><li class=\"odd\">item 9</li><li class=\"even\">item 10</li><li class=\"odd\">item 11</li><li class=\"even\">item 12</li><li class=\"odd\">item 13</li><li class=\"even\">item 14</li><li class=\"odd\">item 15</li><li class=\"even\">item 16</li><li class=\"odd\">item 17</li><li class=\"even\">item 18</li><li class=\"odd\">item 19</li><li class=\"even\">item 20</li><li class=\"odd\">item 21</li><li class=\"even\">item 22</li><li class=\"odd\">item 23</li><li class=\"even\">item 24</li><li class=\"odd\">item 25</li><li class=\"even\">item 26</li><li class=\"odd\">item 27</li><li class=\"even\">item 28</li><li class=\"odd\">item 29</li><li class=\"even\">item 30</li><li class=\"odd\">item 31</li><li class=\"even\">item 32</li><li class=\"odd\">item 33</li><li class=\"even\">item 34</li><li class=\"odd\">item 35</li><li class=\"even\">item 36</li><li class=\"odd\">item 37</li><li class=\"even\">item 38</li><li class=\"odd\">item 39</li><li class=\"even\">item 40</li><li class=\"odd\">item 41</li><li class=\"even\">item 42</li><li class=\"odd\">item 43</li><li class=\"even\">item 44</li><li class=\"odd\">item 45</li><li class=\"even\">item 46</li><li class=\"odd\">item 47</li><li class=\"even\">item 48</li><li class=\"odd\">item 49</li><li class=\"even\">item 50</li><li class=\"odd\">item 51</li><li class=\"even\">item 52</li><li class=\"odd\">item 53</li><li class=\"even\">item 54</li><li class=\"odd\">item 55</li><li class=\"even\">item 56</li><li class=\"odd\">item 57</li><li class=\"even\">item 58</li><li class=\"odd\">item 59</li><li class=\"even\">item 60</li><li class=\"odd\">item 61</li><li class=\"even\">item 62</li><li class=\"odd\">item 63</li><li class=\"even\">item 64</li><li class=\"odd\">item 65</li><li class=\"even\">item 66</li><li class=\"odd\">item 67</li><li class=\"even\">item 68</li><li class=\"odd\">item 69</li><li class=\"even\">item 70</li><li class=\"odd\">item 71</li><li class=\"even\">item 72</li><li class=\"odd\">item 73</li><li class=\"even\">item 74</li><li class=\"odd\">item 75</li><li class=\"even\">item 76</li><li class=\"odd\">item 77</li><li class=\"even\">item 78</li><li class=\"odd\">item 79</li><li class=\"even\">item 80</li><li class=\"odd\">item 81</li><li class=\"even\">item 82</li><li class=\"odd\">item 83</li><li class=\"even\">item 84</li><li class=\"odd\">item 85</li><li class=\"even\">item 86</li><li class=\"odd\">item 87</li><li class=\"even\">item 88</li><li class=\"odd\">item 89</li><li class=\"even\">item 90</li><li class=\"odd\">item 91</li><li class=\"even\">item 92</li><li class=\"odd\">item 93</li><li class=\"even\">item 94</li><li class=\"odd\">item 95</li><li class=\"even\">item 96</li><li class=\"odd\">item 97</li><li class=\"even\">item 98</li><li class=\"odd\">item 99</li><li class=\"even\">item 100</li><li class=\"odd\">item 101</li><li class=\"even\">item 102</li><li class=\"odd\">item 103</li><li class=\"even\">item 104</li><li class=\"odd\">item 105</li><li class=\"even\">item 106</li><li class=\"odd\">item 107</li><li class=\"even\">item 108</li><li class=\"odd\">item 109</li><li class=\"even\">item 110</li><li class=\"odd\">item 111</li><li class=\"even\">item 112</li><li class=\"odd\">item 113</li><li class=\"even\">item 114</li><li class=\"odd\">item 115</li><li class=\"even\">item 116</li><li class=\"odd\">item 117</li><li class=\"even\">item 118</li><li class=\"odd\">item 119</li><li class=\"even\">item 120</li><li class=\"odd\">item 121</li><li class=\"even\">item 122</li><li class=\"odd\">item 123</li><li class=\"even\">item 124</li><li class=\"odd\">item 125</li><li class=\"even\">item 126</li><li class=\"odd\">item 127</li><li class=\"even\">item 128</li><li class=\"odd\">item 129</li><li class=\"even\">item 130</li><li class=\"odd\">item 131</li><li class=\"even\">item 132</li><li class=\"odd\">item 133</li><li class=\"even\">item 134</li><li class=\"odd\">item 135</li><li class=\"even\">item 136</li><li class=\"odd\">item 137</li><li class=\"even\">item 138</li><li class=\"odd\">item 139</li><li class=\"even\">item 140</li><li class=\"odd\">item 141</li><li class=\"even\">item 142</li><li class=\"odd\">item 143</li><li class=\"even\">item 144</li><li class=\"odd\">item 145</li><li class=\"even\">item 146</li><li class=\"odd\">item 147</li><li class=\"even\">item 148</li><li class=\"odd\">item 149</li><li class=\"even\">item 150</li><li class=\"odd\">item 151</li><li class=\"even\">item 152</li><li class=\"odd\">item 153</li><li class=\"even\">item 154</li><li class=\"odd\">item 155</li><li class=\"even\">item 156</li><li class=\"odd\">item 157</li><li class=\"even\">item 158</li><li class=\"odd\">item 159</li><li class=\"even\">item 160</li><li class=\"odd\">item 161</li><li class=\"even\">item 162</li><li class=\"odd\">item 163</li><li class=\"even\">item 164</li><li class=\"odd\">item 165</li><li class=\"even\">item 166</li><li class=\"odd\">item 167</li><li class=\"even\">item 168</li><li class=\"odd\">item 169</li><li class=\"even\">item 170</li><li class=\"odd\">item 171</li><li class=\"even\">item 172</li><li class=\"odd\">item 173</li><li class=\"even\">item 174</li><li class=\"odd\">item 175</li><li class=\"even\">item 176</li><li class=\"odd\">item 177</li><li class=\"even\">item 178</li><li class=\"odd\">item 179</li><li class=\"even\">item 180</li><li class=\"odd\">item 181</li><li class=\"even\">item 182</li><li class=\"odd\">item 183</li><li class=\"even\">item 184</li><li class=\"odd\">item 185</li><li class=\"even\">item 186</li><li class=\"odd\">item 187</li><li class=\"even\">item 188</li><li class=\"odd\">item 189</li><li class=\"even\">item 190</li><li class=\"odd\">item 191</li><li class=\"even\">item 192</li><li class=\"odd\">item 193</li><li class=\"even\">item 194</li><li class=\"odd\">item 195</li><li class=\"even\">item 196</li><li class=\"odd\">item 197</li><li class=\"even\">item 198</li><li class=\"odd\">item 199</li><li class=\"even\">item 200</li><li class=\"odd\">item 201</li><li class=\"even\">item 202</li><li class=\"odd\">item 203</li><li class=\"even\">item 204</li><li class=\"odd\">item 205</li><li class=\"even\">item 206</li><li class=\"odd\">item 207</li><li class=\"even\">item 208</li><li class=\"odd\">item 209</li><li class=\"even\">item 210</li><li class=\"odd\">item 211</li><li class=\"even\">item 212</li><li class=\"odd\">item 213</li><li class=\"even\">item 214</li><li class=\"odd\">item 215</li><li class=\"even\">item 216</li><li class=\"odd\">item 217</li><li class=\"even\">item 218</li><li class=\"odd\">item 219</li><li class=\"even\">item 220</li><li class=\"odd\">item 221</li><li class=\"even\">item 222</li><li class=\"odd\">item 223</li><li class=\"even\">item 224</li><li class=\"odd\">item 225</li><li class=\"even\">item 226</li><li class=\"odd\">item 227</li><li class=\"even\">item 228</li><li class=\"odd\">item 229</li><li class=\"even\">item 230</li><li class=\"odd\">item 231</li><li class=\"even\">item 232</li><li class=\"odd\">item 233</li><li class=\"even\">item 234</li><li class=\"odd\">item 235</li><li class=\"even\">item 236</li><li class=\"odd\">item 237</li><li class=\"even\">item 238</li><li class=\"odd\">item 239</li><li class=\"even\">item 240</li><li class=\"odd\">item 241</li><li class=\"even\">item 242</li><li class=\"odd\">item 243</li><li class=\"even\">item 244</li><li class=\"odd\">item 245</li><li class=\"even\">item 246</li><li class=\"odd\">item 247</li><li class=\"even\">item 248</li><li class=\"odd\">item 249</li><li class=\"even\">item 250</li><li class=\"odd\">item 251</li><li class=\"even\">item 252</li><li class=\"odd\">item 253</li><li class=\"even\">item 254</li><li class=\"odd\">item 255</li><li class=\"even\">item 256</li><li class=\"odd\">item 257</li><li class=\"even\">item 258</li><li class=\"odd\">item 259</li><li class=\"even\">item 260</li><li class=\"odd\">item 261</li><li class=\"even\">item 262</li><li class=\"odd\">item 263</li><li class=\"even\">item 264</li><li class=\"odd\">item 265</li><li class=\"even\">item 266</li><li class=\"odd\">item 267</li><li class=\"even\">item 268</li><li class=\"odd\">item 269</li><li class=\"even\">item 270</li><li class=\"odd\">item 271</li><li class=\"even\">item 272</li><li class=\"odd\">item 273</li><li class=\"even\">item 274</li><li class=\"odd\">item 275</li><li class=\"even\">item 276</li><li class=\"odd\">item 277</li><li class=\"even\">item 278</li><li class=\"odd\">item 279</li><li class=\"even\">item 280</li><li class=\"odd\">item 281</li><li class=\"even\">item 282</li><li class=\"odd\">item 283</li><li class=\"even\">item 284</li><li class=\"odd\">item 285</li><li class=\"even\">item 286</li><li class=\"odd\">item 287</li><li class=\"even\">item 288</li><li class=\"odd\">item 289</li><li class=\"even\">item 290</li><li class=\"odd\">item 291</li><li class=\"even\">item 292</li><li class=\"odd\">item 293</li><li class=\"even\">item 294</li><li class=\"odd\">item 295</li><li class=\"even\">item 296</li><li class=\"odd\">item 297</li><li class=\"even\">item 298</li><li class=\"odd\">item 299</li><li class=\"even\">item 300</li><li class=\"odd\">item 301</li><li class=\"even\">item 302</li><li class=\"odd\">item 303</li><li class=\"even\">item 304</li><li class=\"odd\">item 305</li><li class=\"even\">item 306</li><li class=\"odd\">item 307</li><li class=\"even\">item 308</li><li class=\"odd\">item 309</li><li class=\"even\">item 310</li><li class=\"odd\">item 311</li><li class=\"even\">item 312</li><li class=\"odd\">item 313</li><li class=\"even\">item 314</li><li class=\"odd\">item 315</li><li class=\"even\">item 316</li><li class=\"odd\">item 317</li><li class=\"even\">item 318</li><li class=\"odd\">item 319</li><li class=\"even\">item 320</li><li class=\"odd\">item 321</li><li class=\"even\">item 322</li><li class=\"odd\">item 323</li><li class=\"even\">item 324</li><li class=\"odd\">item 325</li><li class=\"even\">item 326</li><li class=\"odd\">item 327</li><li class=\"even\">item 328</li><li class=\"odd\">item 329</li><li class=\"even\">item 330</li><li class=\"odd\">item 331</li><li class=\"even\">item 332</li><li class=\"odd\">item 333</li><li class=\"even\">item 334</li><li class=\"odd\">item 335</li><li class=\"even\">item 336</li><li class=\"odd\">item 337</li><li class=\"even\">item 338</li><li class=\"odd\">item 339</li><li class=\"even\">item 340</li><li class=\"odd\">item 341</li><li class=\"even\">item 342</li><li class=\"odd\">item 343</li><li class=\"even\">item 344</li><li class=\"odd\">item 345</li><li class=\"even\">item 346</li><li class=\"odd\">item 347</li><li class=\"even\">item 348</li><li class=\"odd\">item 349</li><li class=\"even\">item 350</li><li class=\"odd\">item 351</li><li class=\"even\">item 352</li><li class=\"odd\">item 353</li><li class=\"even\">item 354</li><li class=\"odd\">item 355</li><li class=\"even\">item 356</li><li class=\"odd\">item 357</li><li class=\"even\">item 358</li><li class=\"odd\">item 359</li><li class=\"even\">item 360</li><li class=\"odd\">item 361</li><li class=\"even\">item 362</li><li class=\"odd\">item 363</li><li class=\"even\">item 364</li><li class=\"odd\">item 365</li><li class=\"even\">item 366</li><li class=\"odd\">item 367</li><li class=\"even\">item 368</li><li class=\"odd\">item 369</li><li class=\"even\">item 370</li><li class=\"odd\">item 371</li><li class=\"even\">item 372</li><li class=\"odd\">item 373</li><li class=\"even\">item 374</li><li class=\"odd\">item 375</li><li class=\"even\">item 376</li><li class=\"odd\">item 377</li><li class=\"even\">item 378</li><li class=\"odd\">item 379</li><li class=\"even\">item 380</li><li class=\"odd\">item 381</li><li class=\"even\">item 382</li><li class=\"odd\">item 383</li><li class=\"even\">item 384</li><li class=\"odd\">item 385</li><li class=\"even\">item 386</li><li class=\"odd\">item 387</li><li class=\"even\">item 388</li><li class=\"odd\">item 389</li><li class=\"even\">item 390</li><li class=\"odd\">item 391</li><li class=\"even\">item 392</li><li class=\"odd\">item 393</li><li class=\"even\">item 394</li><li class=\"odd\">item 395</li><li class=\"even\">item 396</li><li class=\"odd\">item 397</li><li class=\"even\">item 398</li><li class=\"odd\">item 399</li><li class=\"even\">item 400</li><li class=\"odd\">item 401</li><li class=\"even\">item 402</li><li class=\"odd\">item 403</li><li class=\"even\">item 404</li><li class=\"odd\">item 405</li><li class=\"even\">item 406</li><li class=\"odd\">item 407</li><li class=\"even\">item 408</li><li class=\"odd\">item 409</li><li class=\"even\">item 410</li><li class=\"odd\">item 411</li><li class=\"even\">item 412</li><li class=\"odd\">item 413</li><li class=\"even\">item 414</li><li class=\"odd\">item 415</li><li class=\"even\">item 416</li><li class=\"odd\">item 417</li><li class=\"even\">item 418</li><li class=\"odd\">item 419</li><li class=\"even\">item 420</li><li class=\"odd\">item 421</li><li class=\"even\">item 422</li><li class=\"odd\">item 423</li><li class=\"even\">item 424</li><li class=\"odd\">item 425</li><li class=\"even\">item 426</li><li class=\"odd\">item 427</li><li class=\"even\">item 428</li><li class=\"odd\">item 429</li><li class=\"even\">item 430</li><li class=\"odd\">item 431</li><li class=\"even\">item 432</li><li class=\"odd\">item 433</li><li class=\"even\">item 434</li><li class=\"odd\">item 435</li><li class=\"even\">item 436</li><li class=\"odd\">item 437</li><li class=\"even\">item 438</li><li class=\"odd\">item 439</li><li class=\"even\">item 440</li><li class=\"odd\">item 441</li><li class=\"even\">item 442</li><li class=\"odd\">item 443</li><li class=\"even\">item 444</li><li class=\"odd\">item 445</li><li class=\"even\">item 446</li><li class=\"odd\">item 447</li><li class=\"even\">item 448</li><li class=\"odd\">item 449</li><li class=\"even\">item 450</li><li class=\"odd\">item 451</li><li class=\"even\">item 452</li><li class=\"odd\">item 453</li><li class=\"even\">item 454</li><li class=\"odd\">item 455</li><li class=\"even\">item 456</li><li class=\"odd\">item 457</li><li class=\"even\">item 458</li><li class=\"odd\">item 459</li><li class=\"even\">item 460</li><li class=\"odd\">item 461</li><li class=\"even\">item 462</li><li class=\"odd\">item 463</li><li class=\"even\">item 464</li><li class=\"odd\">item 465</li><li class=\"even\">item 466</li><li class=\"odd\">item 467</li><li class=\"even\">item 468</li><li class=\"odd\">item 469</li><li class=\"even\">item 470</li><li class=\"odd\">item 471</li><li class=\"even\">item 472</li><li class=\"odd\">item 473</li><li class=\"even\">item 474</li><li class=\"odd\">item 475</li><li class=\"even\">item 476</li><li class=\"odd\">item 477</li><li class=\"even\">item 478</li><li class=\"odd\">item 479</li><li class=\"even\">item 480</li><li class=\"odd\">item 481</li><li class=\"even\">item 482</li><li class=\"odd\">item 483</li><li class=\"even\">item 484</li><li class=\"odd\">item 485</li><li class=\"even\">item 486</li><li class=\"odd\">item 487</li><li class=\"even\">item 488</li><li class=\"odd\">item 489</li><li class=\"even\">item 490</li><li class=\"odd\">item 491</li><li class=\"even\">item 492</li><li class=\"odd\">item 493</li><li class=\"even\">item 494</li><li class=\"odd\">item 495</li><li class=\"even\">item 496</li><li class=\"odd\">item 497</li><li class=\"even\">item 498</li><li class=\"odd\">item 499</li></ul>",
+        "n": 40,
+        "checksum": 587085,
+        "create": 0.5737000000000023,
+        "render": 3.425700000000006,
+        "sameChecksum": true,
+        "wallMs": 185.31269999999495
+      },
+      "node": {
+        "html": "<ul><li class=\"even\">item 0</li><li class=\"odd\">item 1</li><li class=\"even\">item 2</li><li class=\"odd\">item 3</li><li class=\"even\">item 4</li><li class=\"odd\">item 5</li><li class=\"even\">item 6</li><li class=\"odd\">item 7</li><li class=\"even\">item 8</li><li class=\"odd\">item 9</li><li class=\"even\">item 10</li><li class=\"odd\">item 11</li><li class=\"even\">item 12</li><li class=\"odd\">item 13</li><li class=\"even\">item 14</li><li class=\"odd\">item 15</li><li class=\"even\">item 16</li><li class=\"odd\">item 17</li><li class=\"even\">item 18</li><li class=\"odd\">item 19</li><li class=\"even\">item 20</li><li class=\"odd\">item 21</li><li class=\"even\">item 22</li><li class=\"odd\">item 23</li><li class=\"even\">item 24</li><li class=\"odd\">item 25</li><li class=\"even\">item 26</li><li class=\"odd\">item 27</li><li class=\"even\">item 28</li><li class=\"odd\">item 29</li><li class=\"even\">item 30</li><li class=\"odd\">item 31</li><li class=\"even\">item 32</li><li class=\"odd\">item 33</li><li class=\"even\">item 34</li><li class=\"odd\">item 35</li><li class=\"even\">item 36</li><li class=\"odd\">item 37</li><li class=\"even\">item 38</li><li class=\"odd\">item 39</li><li class=\"even\">item 40</li><li class=\"odd\">item 41</li><li class=\"even\">item 42</li><li class=\"odd\">item 43</li><li class=\"even\">item 44</li><li class=\"odd\">item 45</li><li class=\"even\">item 46</li><li class=\"odd\">item 47</li><li class=\"even\">item 48</li><li class=\"odd\">item 49</li><li class=\"even\">item 50</li><li class=\"odd\">item 51</li><li class=\"even\">item 52</li><li class=\"odd\">item 53</li><li class=\"even\">item 54</li><li class=\"odd\">item 55</li><li class=\"even\">item 56</li><li class=\"odd\">item 57</li><li class=\"even\">item 58</li><li class=\"odd\">item 59</li><li class=\"even\">item 60</li><li class=\"odd\">item 61</li><li class=\"even\">item 62</li><li class=\"odd\">item 63</li><li class=\"even\">item 64</li><li class=\"odd\">item 65</li><li class=\"even\">item 66</li><li class=\"odd\">item 67</li><li class=\"even\">item 68</li><li class=\"odd\">item 69</li><li class=\"even\">item 70</li><li class=\"odd\">item 71</li><li class=\"even\">item 72</li><li class=\"odd\">item 73</li><li class=\"even\">item 74</li><li class=\"odd\">item 75</li><li class=\"even\">item 76</li><li class=\"odd\">item 77</li><li class=\"even\">item 78</li><li class=\"odd\">item 79</li><li class=\"even\">item 80</li><li class=\"odd\">item 81</li><li class=\"even\">item 82</li><li class=\"odd\">item 83</li><li class=\"even\">item 84</li><li class=\"odd\">item 85</li><li class=\"even\">item 86</li><li class=\"odd\">item 87</li><li class=\"even\">item 88</li><li class=\"odd\">item 89</li><li class=\"even\">item 90</li><li class=\"odd\">item 91</li><li class=\"even\">item 92</li><li class=\"odd\">item 93</li><li class=\"even\">item 94</li><li class=\"odd\">item 95</li><li class=\"even\">item 96</li><li class=\"odd\">item 97</li><li class=\"even\">item 98</li><li class=\"odd\">item 99</li><li class=\"even\">item 100</li><li class=\"odd\">item 101</li><li class=\"even\">item 102</li><li class=\"odd\">item 103</li><li class=\"even\">item 104</li><li class=\"odd\">item 105</li><li class=\"even\">item 106</li><li class=\"odd\">item 107</li><li class=\"even\">item 108</li><li class=\"odd\">item 109</li><li class=\"even\">item 110</li><li class=\"odd\">item 111</li><li class=\"even\">item 112</li><li class=\"odd\">item 113</li><li class=\"even\">item 114</li><li class=\"odd\">item 115</li><li class=\"even\">item 116</li><li class=\"odd\">item 117</li><li class=\"even\">item 118</li><li class=\"odd\">item 119</li><li class=\"even\">item 120</li><li class=\"odd\">item 121</li><li class=\"even\">item 122</li><li class=\"odd\">item 123</li><li class=\"even\">item 124</li><li class=\"odd\">item 125</li><li class=\"even\">item 126</li><li class=\"odd\">item 127</li><li class=\"even\">item 128</li><li class=\"odd\">item 129</li><li class=\"even\">item 130</li><li class=\"odd\">item 131</li><li class=\"even\">item 132</li><li class=\"odd\">item 133</li><li class=\"even\">item 134</li><li class=\"odd\">item 135</li><li class=\"even\">item 136</li><li class=\"odd\">item 137</li><li class=\"even\">item 138</li><li class=\"odd\">item 139</li><li class=\"even\">item 140</li><li class=\"odd\">item 141</li><li class=\"even\">item 142</li><li class=\"odd\">item 143</li><li class=\"even\">item 144</li><li class=\"odd\">item 145</li><li class=\"even\">item 146</li><li class=\"odd\">item 147</li><li class=\"even\">item 148</li><li class=\"odd\">item 149</li><li class=\"even\">item 150</li><li class=\"odd\">item 151</li><li class=\"even\">item 152</li><li class=\"odd\">item 153</li><li class=\"even\">item 154</li><li class=\"odd\">item 155</li><li class=\"even\">item 156</li><li class=\"odd\">item 157</li><li class=\"even\">item 158</li><li class=\"odd\">item 159</li><li class=\"even\">item 160</li><li class=\"odd\">item 161</li><li class=\"even\">item 162</li><li class=\"odd\">item 163</li><li class=\"even\">item 164</li><li class=\"odd\">item 165</li><li class=\"even\">item 166</li><li class=\"odd\">item 167</li><li class=\"even\">item 168</li><li class=\"odd\">item 169</li><li class=\"even\">item 170</li><li class=\"odd\">item 171</li><li class=\"even\">item 172</li><li class=\"odd\">item 173</li><li class=\"even\">item 174</li><li class=\"odd\">item 175</li><li class=\"even\">item 176</li><li class=\"odd\">item 177</li><li class=\"even\">item 178</li><li class=\"odd\">item 179</li><li class=\"even\">item 180</li><li class=\"odd\">item 181</li><li class=\"even\">item 182</li><li class=\"odd\">item 183</li><li class=\"even\">item 184</li><li class=\"odd\">item 185</li><li class=\"even\">item 186</li><li class=\"odd\">item 187</li><li class=\"even\">item 188</li><li class=\"odd\">item 189</li><li class=\"even\">item 190</li><li class=\"odd\">item 191</li><li class=\"even\">item 192</li><li class=\"odd\">item 193</li><li class=\"even\">item 194</li><li class=\"odd\">item 195</li><li class=\"even\">item 196</li><li class=\"odd\">item 197</li><li class=\"even\">item 198</li><li class=\"odd\">item 199</li><li class=\"even\">item 200</li><li class=\"odd\">item 201</li><li class=\"even\">item 202</li><li class=\"odd\">item 203</li><li class=\"even\">item 204</li><li class=\"odd\">item 205</li><li class=\"even\">item 206</li><li class=\"odd\">item 207</li><li class=\"even\">item 208</li><li class=\"odd\">item 209</li><li class=\"even\">item 210</li><li class=\"odd\">item 211</li><li class=\"even\">item 212</li><li class=\"odd\">item 213</li><li class=\"even\">item 214</li><li class=\"odd\">item 215</li><li class=\"even\">item 216</li><li class=\"odd\">item 217</li><li class=\"even\">item 218</li><li class=\"odd\">item 219</li><li class=\"even\">item 220</li><li class=\"odd\">item 221</li><li class=\"even\">item 222</li><li class=\"odd\">item 223</li><li class=\"even\">item 224</li><li class=\"odd\">item 225</li><li class=\"even\">item 226</li><li class=\"odd\">item 227</li><li class=\"even\">item 228</li><li class=\"odd\">item 229</li><li class=\"even\">item 230</li><li class=\"odd\">item 231</li><li class=\"even\">item 232</li><li class=\"odd\">item 233</li><li class=\"even\">item 234</li><li class=\"odd\">item 235</li><li class=\"even\">item 236</li><li class=\"odd\">item 237</li><li class=\"even\">item 238</li><li class=\"odd\">item 239</li><li class=\"even\">item 240</li><li class=\"odd\">item 241</li><li class=\"even\">item 242</li><li class=\"odd\">item 243</li><li class=\"even\">item 244</li><li class=\"odd\">item 245</li><li class=\"even\">item 246</li><li class=\"odd\">item 247</li><li class=\"even\">item 248</li><li class=\"odd\">item 249</li><li class=\"even\">item 250</li><li class=\"odd\">item 251</li><li class=\"even\">item 252</li><li class=\"odd\">item 253</li><li class=\"even\">item 254</li><li class=\"odd\">item 255</li><li class=\"even\">item 256</li><li class=\"odd\">item 257</li><li class=\"even\">item 258</li><li class=\"odd\">item 259</li><li class=\"even\">item 260</li><li class=\"odd\">item 261</li><li class=\"even\">item 262</li><li class=\"odd\">item 263</li><li class=\"even\">item 264</li><li class=\"odd\">item 265</li><li class=\"even\">item 266</li><li class=\"odd\">item 267</li><li class=\"even\">item 268</li><li class=\"odd\">item 269</li><li class=\"even\">item 270</li><li class=\"odd\">item 271</li><li class=\"even\">item 272</li><li class=\"odd\">item 273</li><li class=\"even\">item 274</li><li class=\"odd\">item 275</li><li class=\"even\">item 276</li><li class=\"odd\">item 277</li><li class=\"even\">item 278</li><li class=\"odd\">item 279</li><li class=\"even\">item 280</li><li class=\"odd\">item 281</li><li class=\"even\">item 282</li><li class=\"odd\">item 283</li><li class=\"even\">item 284</li><li class=\"odd\">item 285</li><li class=\"even\">item 286</li><li class=\"odd\">item 287</li><li class=\"even\">item 288</li><li class=\"odd\">item 289</li><li class=\"even\">item 290</li><li class=\"odd\">item 291</li><li class=\"even\">item 292</li><li class=\"odd\">item 293</li><li class=\"even\">item 294</li><li class=\"odd\">item 295</li><li class=\"even\">item 296</li><li class=\"odd\">item 297</li><li class=\"even\">item 298</li><li class=\"odd\">item 299</li><li class=\"even\">item 300</li><li class=\"odd\">item 301</li><li class=\"even\">item 302</li><li class=\"odd\">item 303</li><li class=\"even\">item 304</li><li class=\"odd\">item 305</li><li class=\"even\">item 306</li><li class=\"odd\">item 307</li><li class=\"even\">item 308</li><li class=\"odd\">item 309</li><li class=\"even\">item 310</li><li class=\"odd\">item 311</li><li class=\"even\">item 312</li><li class=\"odd\">item 313</li><li class=\"even\">item 314</li><li class=\"odd\">item 315</li><li class=\"even\">item 316</li><li class=\"odd\">item 317</li><li class=\"even\">item 318</li><li class=\"odd\">item 319</li><li class=\"even\">item 320</li><li class=\"odd\">item 321</li><li class=\"even\">item 322</li><li class=\"odd\">item 323</li><li class=\"even\">item 324</li><li class=\"odd\">item 325</li><li class=\"even\">item 326</li><li class=\"odd\">item 327</li><li class=\"even\">item 328</li><li class=\"odd\">item 329</li><li class=\"even\">item 330</li><li class=\"odd\">item 331</li><li class=\"even\">item 332</li><li class=\"odd\">item 333</li><li class=\"even\">item 334</li><li class=\"odd\">item 335</li><li class=\"even\">item 336</li><li class=\"odd\">item 337</li><li class=\"even\">item 338</li><li class=\"odd\">item 339</li><li class=\"even\">item 340</li><li class=\"odd\">item 341</li><li class=\"even\">item 342</li><li class=\"odd\">item 343</li><li class=\"even\">item 344</li><li class=\"odd\">item 345</li><li class=\"even\">item 346</li><li class=\"odd\">item 347</li><li class=\"even\">item 348</li><li class=\"odd\">item 349</li><li class=\"even\">item 350</li><li class=\"odd\">item 351</li><li class=\"even\">item 352</li><li class=\"odd\">item 353</li><li class=\"even\">item 354</li><li class=\"odd\">item 355</li><li class=\"even\">item 356</li><li class=\"odd\">item 357</li><li class=\"even\">item 358</li><li class=\"odd\">item 359</li><li class=\"even\">item 360</li><li class=\"odd\">item 361</li><li class=\"even\">item 362</li><li class=\"odd\">item 363</li><li class=\"even\">item 364</li><li class=\"odd\">item 365</li><li class=\"even\">item 366</li><li class=\"odd\">item 367</li><li class=\"even\">item 368</li><li class=\"odd\">item 369</li><li class=\"even\">item 370</li><li class=\"odd\">item 371</li><li class=\"even\">item 372</li><li class=\"odd\">item 373</li><li class=\"even\">item 374</li><li class=\"odd\">item 375</li><li class=\"even\">item 376</li><li class=\"odd\">item 377</li><li class=\"even\">item 378</li><li class=\"odd\">item 379</li><li class=\"even\">item 380</li><li class=\"odd\">item 381</li><li class=\"even\">item 382</li><li class=\"odd\">item 383</li><li class=\"even\">item 384</li><li class=\"odd\">item 385</li><li class=\"even\">item 386</li><li class=\"odd\">item 387</li><li class=\"even\">item 388</li><li class=\"odd\">item 389</li><li class=\"even\">item 390</li><li class=\"odd\">item 391</li><li class=\"even\">item 392</li><li class=\"odd\">item 393</li><li class=\"even\">item 394</li><li class=\"odd\">item 395</li><li class=\"even\">item 396</li><li class=\"odd\">item 397</li><li class=\"even\">item 398</li><li class=\"odd\">item 399</li><li class=\"even\">item 400</li><li class=\"odd\">item 401</li><li class=\"even\">item 402</li><li class=\"odd\">item 403</li><li class=\"even\">item 404</li><li class=\"odd\">item 405</li><li class=\"even\">item 406</li><li class=\"odd\">item 407</li><li class=\"even\">item 408</li><li class=\"odd\">item 409</li><li class=\"even\">item 410</li><li class=\"odd\">item 411</li><li class=\"even\">item 412</li><li class=\"odd\">item 413</li><li class=\"even\">item 414</li><li class=\"odd\">item 415</li><li class=\"even\">item 416</li><li class=\"odd\">item 417</li><li class=\"even\">item 418</li><li class=\"odd\">item 419</li><li class=\"even\">item 420</li><li class=\"odd\">item 421</li><li class=\"even\">item 422</li><li class=\"odd\">item 423</li><li class=\"even\">item 424</li><li class=\"odd\">item 425</li><li class=\"even\">item 426</li><li class=\"odd\">item 427</li><li class=\"even\">item 428</li><li class=\"odd\">item 429</li><li class=\"even\">item 430</li><li class=\"odd\">item 431</li><li class=\"even\">item 432</li><li class=\"odd\">item 433</li><li class=\"even\">item 434</li><li class=\"odd\">item 435</li><li class=\"even\">item 436</li><li class=\"odd\">item 437</li><li class=\"even\">item 438</li><li class=\"odd\">item 439</li><li class=\"even\">item 440</li><li class=\"odd\">item 441</li><li class=\"even\">item 442</li><li class=\"odd\">item 443</li><li class=\"even\">item 444</li><li class=\"odd\">item 445</li><li class=\"even\">item 446</li><li class=\"odd\">item 447</li><li class=\"even\">item 448</li><li class=\"odd\">item 449</li><li class=\"even\">item 450</li><li class=\"odd\">item 451</li><li class=\"even\">item 452</li><li class=\"odd\">item 453</li><li class=\"even\">item 454</li><li class=\"odd\">item 455</li><li class=\"even\">item 456</li><li class=\"odd\">item 457</li><li class=\"even\">item 458</li><li class=\"odd\">item 459</li><li class=\"even\">item 460</li><li class=\"odd\">item 461</li><li class=\"even\">item 462</li><li class=\"odd\">item 463</li><li class=\"even\">item 464</li><li class=\"odd\">item 465</li><li class=\"even\">item 466</li><li class=\"odd\">item 467</li><li class=\"even\">item 468</li><li class=\"odd\">item 469</li><li class=\"even\">item 470</li><li class=\"odd\">item 471</li><li class=\"even\">item 472</li><li class=\"odd\">item 473</li><li class=\"even\">item 474</li><li class=\"odd\">item 475</li><li class=\"even\">item 476</li><li class=\"odd\">item 477</li><li class=\"even\">item 478</li><li class=\"odd\">item 479</li><li class=\"even\">item 480</li><li class=\"odd\">item 481</li><li class=\"even\">item 482</li><li class=\"odd\">item 483</li><li class=\"even\">item 484</li><li class=\"odd\">item 485</li><li class=\"even\">item 486</li><li class=\"odd\">item 487</li><li class=\"even\">item 488</li><li class=\"odd\">item 489</li><li class=\"even\">item 490</li><li class=\"odd\">item 491</li><li class=\"even\">item 492</li><li class=\"odd\">item 493</li><li class=\"even\">item 494</li><li class=\"odd\">item 495</li><li class=\"even\">item 496</li><li class=\"odd\">item 497</li><li class=\"even\">item 498</li><li class=\"odd\">item 499</li></ul>",
+        "n": 40,
+        "checksum": 587085,
+        "create": 0.3726999999999947,
+        "render": 3.999200000000002,
+        "sameChecksum": true,
+        "wallMs": 126.18700000000536
+      },
+      "verified": true
+    },
+    {
+      "name": "24-data-grid",
+      "file": "24-data-grid.jsx",
+      "loc": 44,
+      "compile": {
+        "ok": true,
+        "wallMs": 493.83510000000024,
+        "parseMs": 69,
+        "irMs": 119,
+        "cMs": 43,
+        "totalMs": 427,
+        "cKB": 536.1015625
+      },
+      "gcc": {
+        "ok": true,
+        "ms": 7403.216700000001,
+        "binKB": 335.1953125
+      },
+      "nodeSrc": "u:\\Users\\source\\hoyst\\porffor\\bench\\jsx\\.build\\24-data-grid.mjs",
+      "porffor": {
+        "html": "<table class=\"grid\"><thead><tr><th>id</th><th>name</th><th>qty</th><th>price</th><th>total</th></tr></thead><tbody><tr><td style=\"text-align:left;\">0</td><td style=\"text-align:left;\">row0</td><td style=\"text-align:right;\">0</td><td style=\"text-align:right;\">5</td><td style=\"text-align:right;\">0</td></tr><tr><td style=\"text-align:left;\">1</td><td style=\"text-align:left;\">row1</td><td style=\"text-align:right;\">7</td><td style=\"text-align:right;\">6</td><td style=\"text-align:right;\">42</td></tr><tr><td style=\"text-align:left;\">2</td><td style=\"text-align:left;\">row2</td><td style=\"text-align:right;\">3</td><td style=\"text-align:right;\">7</td><td style=\"text-align:right;\">21</td></tr><tr><td style=\"text-align:left;\">3</td><td style=\"text-align:left;\">row3</td><td style=\"text-align:right;\">10</td><td style=\"text-align:right;\">8</td><td style=\"text-align:right;\">80</td></tr><tr><td style=\"text-align:left;\">4</td><td style=\"text-align:left;\">row4</td><td style=\"text-align:right;\">6</td><td style=\"text-align:right;\">5</td><td style=\"text-align:right;\">30</td></tr><tr><td style=\"text-align:left;\">5</td><td style=\"text-align:left;\">row5</td><td style=\"text-align:right;\">2</td><td style=\"text-align:right;\">6</td><td style=\"text-align:right;\">12</td></tr><tr><td style=\"text-align:left;\">6</td><td style=\"text-align:left;\">row6</td><td style=\"text-align:right;\">9</td><td style=\"text-align:right;\">7</td><td style=\"text-align:right;\">63</td></tr><tr><td style=\"text-align:left;\">7</td><td style=\"text-align:left;\">row7</td><td style=\"text-align:right;\">5</td><td style=\"text-align:right;\">8</td><td style=\"text-align:right;\">40</td></tr><tr><td style=\"text-align:left;\">8</td><td style=\"text-align:left;\">row8</td><td style=\"text-align:right;\">1</td><td style=\"text-align:right;\">5</td><td style=\"text-align:right;\">5</td></tr><tr><td style=\"text-align:left;\">9</td><td style=\"text-align:left;\">row9</td><td style=\"text-align:right;\">8</td><td style=\"text-align:right;\">6</td><td style=\"text-align:right;\">48</td></tr><tr><td style=\"text-align:left;\">10</td><td style=\"text-align:left;\">row10</td><td style=\"text-align:right;\">4</td><td style=\"text-align:right;\">7</td><td style=\"text-align:right;\">28</td></tr><tr><td style=\"text-align:left;\">11</td><td style=\"text-align:left;\">row11</td><td style=\"text-align:right;\">0</td><td style=\"text-align:right;\">8</td><td style=\"text-align:right;\">0</td></tr><tr><td style=\"text-align:left;\">12</td><td style=\"text-align:left;\">row12</td><td style=\"text-align:right;\">7</td><td style=\"text-align:right;\">5</td><td style=\"text-align:right;\">35</td></tr><tr><td style=\"text-align:left;\">13</td><td style=\"text-align:left;\">row13</td><td style=\"text-align:right;\">3</td><td style=\"text-align:right;\">6</td><td style=\"text-align:right;\">18</td></tr><tr><td style=\"text-align:left;\">14</td><td style=\"text-align:left;\">row14</td><td style=\"text-align:right;\">10</td><td style=\"text-align:right;\">7</td><td style=\"text-align:right;\">70</td></tr><tr><td style=\"text-align:left;\">15</td><td style=\"text-align:left;\">row15</td><td style=\"text-align:right;\">6</td><td style=\"text-align:right;\">8</td><td style=\"text-align:right;\">48</td></tr><tr><td style=\"text-align:left;\">16</td><td style=\"text-align:left;\">row16</td><td style=\"text-align:right;\">2</td><td style=\"text-align:right;\">5</td><td style=\"text-align:right;\">10</td></tr><tr><td style=\"text-align:left;\">17</td><td style=\"text-align:left;\">row17</td><td style=\"text-align:right;\">9</td><td style=\"text-align:right;\">6</td><td style=\"text-align:right;\">54</td></tr><tr><td style=\"text-align:left;\">18</td><td style=\"text-align:left;\">row18</td><td style=\"text-align:right;\">5</td><td style=\"text-align:right;\">7</td><td style=\"text-align:right;\">35</td></tr><tr><td style=\"text-align:left;\">19</td><td style=\"text-align:left;\">row19</td><td style=\"text-align:right;\">1</td><td style=\"text-align:right;\">8</td><td style=\"text-align:right;\">8</td></tr></tbody><tfoot><tr><td colSpan=\"4\">sum</td><td>647</td></tr></tfoot></table>",
+        "n": 300,
+        "checksum": 209797,
+        "create": 3.550941000000023,
+        "render": 59.114569999999986,
+        "sameChecksum": true,
+        "wallMs": 604.2419999999984
+      },
+      "bun": {
+        "html": "<table class=\"grid\"><thead><tr><th>id</th><th>name</th><th>qty</th><th>price</th><th>total</th></tr></thead><tbody><tr><td style=\"text-align:left;\">0</td><td style=\"text-align:left;\">row0</td><td style=\"text-align:right;\">0</td><td style=\"text-align:right;\">5</td><td style=\"text-align:right;\">0</td></tr><tr><td style=\"text-align:left;\">1</td><td style=\"text-align:left;\">row1</td><td style=\"text-align:right;\">7</td><td style=\"text-align:right;\">6</td><td style=\"text-align:right;\">42</td></tr><tr><td style=\"text-align:left;\">2</td><td style=\"text-align:left;\">row2</td><td style=\"text-align:right;\">3</td><td style=\"text-align:right;\">7</td><td style=\"text-align:right;\">21</td></tr><tr><td style=\"text-align:left;\">3</td><td style=\"text-align:left;\">row3</td><td style=\"text-align:right;\">10</td><td style=\"text-align:right;\">8</td><td style=\"text-align:right;\">80</td></tr><tr><td style=\"text-align:left;\">4</td><td style=\"text-align:left;\">row4</td><td style=\"text-align:right;\">6</td><td style=\"text-align:right;\">5</td><td style=\"text-align:right;\">30</td></tr><tr><td style=\"text-align:left;\">5</td><td style=\"text-align:left;\">row5</td><td style=\"text-align:right;\">2</td><td style=\"text-align:right;\">6</td><td style=\"text-align:right;\">12</td></tr><tr><td style=\"text-align:left;\">6</td><td style=\"text-align:left;\">row6</td><td style=\"text-align:right;\">9</td><td style=\"text-align:right;\">7</td><td style=\"text-align:right;\">63</td></tr><tr><td style=\"text-align:left;\">7</td><td style=\"text-align:left;\">row7</td><td style=\"text-align:right;\">5</td><td style=\"text-align:right;\">8</td><td style=\"text-align:right;\">40</td></tr><tr><td style=\"text-align:left;\">8</td><td style=\"text-align:left;\">row8</td><td style=\"text-align:right;\">1</td><td style=\"text-align:right;\">5</td><td style=\"text-align:right;\">5</td></tr><tr><td style=\"text-align:left;\">9</td><td style=\"text-align:left;\">row9</td><td style=\"text-align:right;\">8</td><td style=\"text-align:right;\">6</td><td style=\"text-align:right;\">48</td></tr><tr><td style=\"text-align:left;\">10</td><td style=\"text-align:left;\">row10</td><td style=\"text-align:right;\">4</td><td style=\"text-align:right;\">7</td><td style=\"text-align:right;\">28</td></tr><tr><td style=\"text-align:left;\">11</td><td style=\"text-align:left;\">row11</td><td style=\"text-align:right;\">0</td><td style=\"text-align:right;\">8</td><td style=\"text-align:right;\">0</td></tr><tr><td style=\"text-align:left;\">12</td><td style=\"text-align:left;\">row12</td><td style=\"text-align:right;\">7</td><td style=\"text-align:right;\">5</td><td style=\"text-align:right;\">35</td></tr><tr><td style=\"text-align:left;\">13</td><td style=\"text-align:left;\">row13</td><td style=\"text-align:right;\">3</td><td style=\"text-align:right;\">6</td><td style=\"text-align:right;\">18</td></tr><tr><td style=\"text-align:left;\">14</td><td style=\"text-align:left;\">row14</td><td style=\"text-align:right;\">10</td><td style=\"text-align:right;\">7</td><td style=\"text-align:right;\">70</td></tr><tr><td style=\"text-align:left;\">15</td><td style=\"text-align:left;\">row15</td><td style=\"text-align:right;\">6</td><td style=\"text-align:right;\">8</td><td style=\"text-align:right;\">48</td></tr><tr><td style=\"text-align:left;\">16</td><td style=\"text-align:left;\">row16</td><td style=\"text-align:right;\">2</td><td style=\"text-align:right;\">5</td><td style=\"text-align:right;\">10</td></tr><tr><td style=\"text-align:left;\">17</td><td style=\"text-align:left;\">row17</td><td style=\"text-align:right;\">9</td><td style=\"text-align:right;\">6</td><td style=\"text-align:right;\">54</td></tr><tr><td style=\"text-align:left;\">18</td><td style=\"text-align:left;\">row18</td><td style=\"text-align:right;\">5</td><td style=\"text-align:right;\">7</td><td style=\"text-align:right;\">35</td></tr><tr><td style=\"text-align:left;\">19</td><td style=\"text-align:left;\">row19</td><td style=\"text-align:right;\">1</td><td style=\"text-align:right;\">8</td><td style=\"text-align:right;\">8</td></tr></tbody><tfoot><tr><td colSpan=\"4\">sum</td><td>647</td></tr></tfoot></table>",
+        "n": 300,
+        "checksum": 209797,
+        "create": 1.8944000000000187,
+        "render": 26.29979999999999,
+        "sameChecksum": true,
+        "wallMs": 368.30130000000645
+      },
+      "node": {
+        "html": "<table class=\"grid\"><thead><tr><th>id</th><th>name</th><th>qty</th><th>price</th><th>total</th></tr></thead><tbody><tr><td style=\"text-align:left;\">0</td><td style=\"text-align:left;\">row0</td><td style=\"text-align:right;\">0</td><td style=\"text-align:right;\">5</td><td style=\"text-align:right;\">0</td></tr><tr><td style=\"text-align:left;\">1</td><td style=\"text-align:left;\">row1</td><td style=\"text-align:right;\">7</td><td style=\"text-align:right;\">6</td><td style=\"text-align:right;\">42</td></tr><tr><td style=\"text-align:left;\">2</td><td style=\"text-align:left;\">row2</td><td style=\"text-align:right;\">3</td><td style=\"text-align:right;\">7</td><td style=\"text-align:right;\">21</td></tr><tr><td style=\"text-align:left;\">3</td><td style=\"text-align:left;\">row3</td><td style=\"text-align:right;\">10</td><td style=\"text-align:right;\">8</td><td style=\"text-align:right;\">80</td></tr><tr><td style=\"text-align:left;\">4</td><td style=\"text-align:left;\">row4</td><td style=\"text-align:right;\">6</td><td style=\"text-align:right;\">5</td><td style=\"text-align:right;\">30</td></tr><tr><td style=\"text-align:left;\">5</td><td style=\"text-align:left;\">row5</td><td style=\"text-align:right;\">2</td><td style=\"text-align:right;\">6</td><td style=\"text-align:right;\">12</td></tr><tr><td style=\"text-align:left;\">6</td><td style=\"text-align:left;\">row6</td><td style=\"text-align:right;\">9</td><td style=\"text-align:right;\">7</td><td style=\"text-align:right;\">63</td></tr><tr><td style=\"text-align:left;\">7</td><td style=\"text-align:left;\">row7</td><td style=\"text-align:right;\">5</td><td style=\"text-align:right;\">8</td><td style=\"text-align:right;\">40</td></tr><tr><td style=\"text-align:left;\">8</td><td style=\"text-align:left;\">row8</td><td style=\"text-align:right;\">1</td><td style=\"text-align:right;\">5</td><td style=\"text-align:right;\">5</td></tr><tr><td style=\"text-align:left;\">9</td><td style=\"text-align:left;\">row9</td><td style=\"text-align:right;\">8</td><td style=\"text-align:right;\">6</td><td style=\"text-align:right;\">48</td></tr><tr><td style=\"text-align:left;\">10</td><td style=\"text-align:left;\">row10</td><td style=\"text-align:right;\">4</td><td style=\"text-align:right;\">7</td><td style=\"text-align:right;\">28</td></tr><tr><td style=\"text-align:left;\">11</td><td style=\"text-align:left;\">row11</td><td style=\"text-align:right;\">0</td><td style=\"text-align:right;\">8</td><td style=\"text-align:right;\">0</td></tr><tr><td style=\"text-align:left;\">12</td><td style=\"text-align:left;\">row12</td><td style=\"text-align:right;\">7</td><td style=\"text-align:right;\">5</td><td style=\"text-align:right;\">35</td></tr><tr><td style=\"text-align:left;\">13</td><td style=\"text-align:left;\">row13</td><td style=\"text-align:right;\">3</td><td style=\"text-align:right;\">6</td><td style=\"text-align:right;\">18</td></tr><tr><td style=\"text-align:left;\">14</td><td style=\"text-align:left;\">row14</td><td style=\"text-align:right;\">10</td><td style=\"text-align:right;\">7</td><td style=\"text-align:right;\">70</td></tr><tr><td style=\"text-align:left;\">15</td><td style=\"text-align:left;\">row15</td><td style=\"text-align:right;\">6</td><td style=\"text-align:right;\">8</td><td style=\"text-align:right;\">48</td></tr><tr><td style=\"text-align:left;\">16</td><td style=\"text-align:left;\">row16</td><td style=\"text-align:right;\">2</td><td style=\"text-align:right;\">5</td><td style=\"text-align:right;\">10</td></tr><tr><td style=\"text-align:left;\">17</td><td style=\"text-align:left;\">row17</td><td style=\"text-align:right;\">9</td><td style=\"text-align:right;\">6</td><td style=\"text-align:right;\">54</td></tr><tr><td style=\"text-align:left;\">18</td><td style=\"text-align:left;\">row18</td><td style=\"text-align:right;\">5</td><td style=\"text-align:right;\">7</td><td style=\"text-align:right;\">35</td></tr><tr><td style=\"text-align:left;\">19</td><td style=\"text-align:left;\">row19</td><td style=\"text-align:right;\">1</td><td style=\"text-align:right;\">8</td><td style=\"text-align:right;\">8</td></tr></tbody><tfoot><tr><td colSpan=\"4\">sum</td><td>647</td></tr></tfoot></table>",
+        "n": 300,
+        "checksum": 209797,
+        "create": 1.8301999999999907,
+        "render": 29.643500000000017,
+        "sameChecksum": true,
+        "wallMs": 367.70490000001155
+      },
+      "verified": true
+    },
+    {
+      "name": "25-tsx-typed-props",
+      "file": "25-tsx-typed-props.tsx",
+      "loc": 34,
+      "compile": {
+        "ok": true,
+        "wallMs": 463.58050000000003,
+        "parseMs": 63,
+        "irMs": 102,
+        "cMs": 48,
+        "totalMs": 406,
+        "cKB": 583.2255859375
+      },
+      "gcc": {
+        "ok": true,
+        "ms": 6210.020100000002,
+        "binKB": 355.2890625
+      },
+      "nodeSrc": "u:\\Users\\source\\hoyst\\porffor\\bench\\jsx\\.build\\25-tsx-typed-props.mjs",
+      "porffor": {
+        "html": "<ul><li data-index=\"0\" class=\"admin\">ada (#1)</li><li data-index=\"1\" class=\"user\">grace (#2)</li><li data-index=\"2\" class=\"user\">linus (#3)</li></ul>",
+        "n": 5000,
+        "checksum": 786679,
+        "create": 0.5276020000000017,
+        "render": 26.497806999999995,
+        "sameChecksum": true,
+        "wallMs": 318.3600000000006
+      },
+      "bun": {
+        "html": "<ul><li data-index=\"0\" class=\"admin\">ada (#1)</li><li data-index=\"1\" class=\"user\">grace (#2)</li><li data-index=\"2\" class=\"user\">linus (#3)</li></ul>",
+        "n": 5000,
+        "checksum": 786679,
+        "create": 0.20860000000000412,
+        "render": 7.880600000000001,
+        "sameChecksum": true,
+        "wallMs": 197.85469999999623
+      },
+      "node": {
+        "html": "<ul><li data-index=\"0\" class=\"admin\">ada (#1)</li><li data-index=\"1\" class=\"user\">grace (#2)</li><li data-index=\"2\" class=\"user\">linus (#3)</li></ul>",
+        "n": 5000,
+        "checksum": 786679,
+        "create": 0.09199999999999875,
+        "render": 6.536200000000008,
+        "sameChecksum": true,
+        "wallMs": 162.9956999999995
+      },
+      "verified": true
+    }
+  ]
+}
