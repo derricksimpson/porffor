@@ -1,0 +1,943 @@
+{
+ "seed": 1,
+ "count": 5000,
+ "mutateRate": 0.4,
+ "cats": {
+  "same": 3666,
+  "both-reject": 1169,
+  "porffor-accepts-only": 16,
+  "bun-picky": 97,
+  "strict-text": 38,
+  "skipped": 8,
+  "attr-newline": 3,
+  "different-tree": 1,
+  "bun-accepts-only": 2
+ },
+ "results": [
+  {
+   "id": 21,
+   "jsx": "<ns1.Inner aria-label={ns1.deep}\n  key=\"...  # &#x4!;\">{[x, [y]]}</ns1.Inner>",
+   "mutated": true,
+   "cat": "porffor-accepts-only",
+   "porf": {
+    "ok": true,
+    "value": "{\"type\":\"INNER\",\"props\":{\"aria-label\":{\"Leaf\":\"LEAF\"},\"key\":\"...  # &#x4!;\"},\"kids\":[[\"X\",[\"Y\"]]]}"
+   },
+   "bun": {
+    "ok": false,
+    "error": "Invalid JSX entity escape: #x4!"
+   }
+  },
+  {
+   "id": 245,
+   "jsx": "<>{ns1.deep}<><div a-b-c={1}  aria-label=\"\">/>\n&quot;  &#65;\n  #{// line\n}*/\n  &#x1F600; x{[x, [y]]}</div><></>{// line\n}</>{ns1.deep}</>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `>`. Did you mean `{'>'}` or `&gt;`? (3:56)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"FRAG\",\"props\":null,\"kids\":[{\"Leaf\":\"LEAF\"},{\"type\":\"FRAG\",\"props\":null,\"kids\":[{\"type\":\"div\",\"props\":{\"a-b-c\":1,\"aria-label\":\"\"},\"kids\":[\"/> \\\"  A #\",\"*/ 😀 x\",[\"X\",[\"Y\"]]]},{\"type\":\"FRAG\",\"props\":null,\"kids\":[]}]},{\"Leaf\":\"LEAF\"}]}"
+   }
+  },
+  {
+   "id": 322,
+   "jsx": "<a1 className=\"it\n's  &quot;\" class=\"\\n\" key=''>{\"str\"}{Comp}</a1>",
+   "mutated": true,
+   "cat": "attr-newline",
+   "porf": {
+    "ok": true,
+    "value": "{\"type\":\"a1\",\"props\":{\"className\":\"it\\n's  \\\"\",\"class\":\"\\\\n\",\"key\":\"\"},\"kids\":[\"str\",\"COMP\"]}"
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"a1\",\"props\":{\"className\":\"it 's  \\\"\",\"class\":\"\\\\n\",\"key\":\"\"},\"kids\":[\"str\",\"COMP\"]}"
+   }
+  },
+  {
+   "id": 355,
+   "jsx": "<>{x}[i] it's &#65;\n&#x1F6a00;</>",
+   "mutated": true,
+   "cat": "different-tree",
+   "porf": {
+    "ok": true,
+    "value": "{\"type\":\"FRAG\",\"props\":null,\"kids\":[\"X\",\"[i] it's A &#x1F6a00;\"]}"
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"FRAG\",\"props\":null,\"kids\":[\"X\",\"[i] it's A 󶨀\"]}"
+   }
+  },
+  {
+   "id": 383,
+   "jsx": "<my-el xlink:h>ef>{1}\n... \\n  a\\n [i] &#x1F600;</my-el>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `>`. Did you mean `{'>'}` or `&gt;`? (3:28)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"my-el\",\"props\":{\"xlink:h\":true},\"kids\":[\"ef>\",1,\"... \\\\n  a\\\\n [i] 😀\"]}"
+   }
+  },
+  {
+   "id": 631,
+   "jsx": "<li ref='\\n &#65;'>it's \n &#x1F600=;</li>",
+   "mutated": true,
+   "cat": "porffor-accepts-only",
+   "porf": {
+    "ok": true,
+    "value": "{\"type\":\"li\",\"props\":{\"ref\":\"\\\\n A\"},\"kids\":[\"it's &#x1F600=;\"]}"
+   },
+   "bun": {
+    "ok": false,
+    "error": "Invalid JSX entity escape: #x1F600="
+   }
+  },
+  {
+   "id": 640,
+   "jsx": "<li> className xlink:href={\"str\"}>  <>{ }</></li>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `>`. Did you mean `{'>'}` or `&gt;`? (3:44)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"li\",\"props\":null,\"kids\":[\" className xlink:href=\",\"str\",\">  \",{\"type\":\"FRAG\",\"props\":null,\"kids\":[]}]}"
+   }
+  },
+  {
+   "id": 711,
+   "jsx": "<>{}bj1.q}1\n\n[i]{false}// a \\n</>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `}`. Did you mean `{'}'}` or `&rbrace;`? (3:20)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"FRAG\",\"props\":null,\"kids\":[\"bj1.q}1 [i]\",false,\"// a \\\\n\"]}"
+   }
+  },
+  {
+   "id": 1050,
+   "jsx": "<ns1.deep.Leaf x1={[x, [y]]} xlink:href ref=\"&#x1F#600;  \\n\" />",
+   "mutated": true,
+   "cat": "porffor-accepts-only",
+   "porf": {
+    "ok": true,
+    "value": "{\"type\":\"LEAF\",\"props\":{\"x1\":[\"X\",[\"Y\"]],\"xlink:href\":true,\"ref\":\"&#x1F#600;  \\\\n\"},\"kids\":[]}"
+   },
+   "bun": {
+    "ok": false,
+    "error": "Invalid JSX entity escape: #x1F#600"
+   }
+  },
+  {
+   "id": 1056,
+   "jsx": "<ul {...({ ...obj1, z: 1 })} ref={null} {...({ k: x })}>/**/}1\n\nhello  hello </ul>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `}`. Did you mean `{'}'}` or `&rbrace;`? (3:71)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"ul\",\"props\":{\"p\":1,\"q\":\"Q\",\"z\":1,\"ref\":null,\"k\":\"X\"},\"kids\":[\"/**/}1 hello  hello \"]}"
+   }
+  },
+  {
+   "id": 1091,
+   "jsx": "<p data-x={true} {...obj1}><svg:rect class {undefined}  aria-label='&copy;'><div ref=\"a.b x=1  é\"></div>\n\n&nbsp;\n日本 \n </svg:rect>\n\n[i]</p>",
+   "mutated": true,
+   "cat": "bun-accepts-only",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token 'undefined' (3:55)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"p\",\"props\":{\"data-x\":true,\"p\":1,\"q\":\"Q\"},\"kids\":[{\"type\":\"svg:rect\",\"props\":{\"class\":true,\"undefined\":\"__undefined__\",\"aria-label\":\"©\"},\"kids\":[{\"type\":\"div\",\"props\":{\"ref\":\"a.b x=1  é\"},\"kids\":[]},\"  日本\"]},\"[i]\"]}"
+   }
+  },
+  {
+   "id": 1146,
+   "jsx": "<p class{obj1.q} aria-label=\"&lt;  //\" ref></p>",
+   "mutated": true,
+   "cat": "bun-accepts-only",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token 'obj1' (3:20)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"p\",\"props\":{\"class\":true,\"q\":\"Q\",\"aria-label\":\"<  //\",\"ref\":true},\"kids\":[]}"
+   }
+  },
+  {
+   "id": 1168,
+   "jsx": "<ul children>/**/}{x}{null}</ul>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `}`. Did you mean `{'}'}` or `&rbrace;`? (3:28)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"ul\",\"props\":{\"children\":true},\"kids\":[\"/**/}\",\"X\",null]}"
+   }
+  },
+  {
+   "id": 1286,
+   "jsx": "<>{y}&#x1#600;\n  (call) &copy;\n\na.b</>",
+   "mutated": true,
+   "cat": "porffor-accepts-only",
+   "porf": {
+    "ok": true,
+    "value": "{\"type\":\"FRAG\",\"props\":null,\"kids\":[\"Y\",\"&#x1#600; (call) © a.b\"]}"
+   },
+   "bun": {
+    "ok": false,
+    "error": "Invalid JSX entity escape: #x1#600"
+   }
+  },
+  {
+   "id": 1341,
+   "jsx": "<>}{y}</>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `}`. Did you mean `{'}'}` or `&rbrace;`? (3:13)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"FRAG\",\"props\":null,\"kids\":[\"}\",\"Y\"]}"
+   }
+  },
+  {
+   "id": 1401,
+   "jsx": "<span children=\"&#x1&600;  a\"  ref>  */  /* {0.5}{x}</span>",
+   "mutated": true,
+   "cat": "porffor-accepts-only",
+   "porf": {
+    "ok": true,
+    "value": "{\"type\":\"span\",\"props\":{\"children\":\"&#x1&600;  a\",\"ref\":true},\"kids\":[\"  */  /* \",0.5,\"X\"]}"
+   },
+   "bun": {
+    "ok": false,
+    "error": "Invalid JSX entity escape: #x1&600"
+   }
+  },
+  {
+   "id": 1526,
+   "jsx": "<ul className=\"日本  x=1 &lt;\"\n  on={null}\n  x1={undefined}><ns1.deep.Leaf children=\"1 B2\" on=\"a /*\" data-x=\"1 */ &#x1F600;\"><a1>/*  it's &hellip;  B2\n\n</a1> <> $\n\n</>{/* c */}</ns1.deep.Leaf> \n <ns1.Inner on={\"str\"}  children><ul ref={({ a: 1 })}\n  ref={y}\n  a-b-c={[1, 2]}>\n  */<svg:rect>  <ns1.Inner a-b-c className=''> &amp; /* \n é </ns1.Inner> \n </svg:rect>&quo&; &#x1F600; \n &eacute; <p ref={({ a: x, ...obj1 })}  {...({ ...obj1, z: 1 })}>é \n hello &lt;\n[i]</p></ul> \n\na// x=1  (call)\n\n&lt;\n\n🎉</ns1.Inner><ul></ul></ul>",
+   "mutated": true,
+   "cat": "porffor-accepts-only",
+   "porf": {
+    "ok": true,
+    "value": "{\"type\":\"ul\",\"props\":{\"className\":\"日本  x=1 <\",\"on\":null,\"x1\":\"__undefined__\"},\"kids\":[{\"type\":\"LEAF\",\"props\":{\"children\":\"1 B2\",\"on\":\"a /*\",\"data-x\":\"1 */ 😀\"},\"kids\":[{\"type\":\"a1\",\"props\":null,\"kids\":[\"/*  it's …  B2\"]},\" \",{\"type\":\"FRAG\",\"props\":null,\"kids\":[\" $\"]}]},{\"type\":\"INNER\",\"props\":{\"on\":\"str\",\"children\":true},\"kids\":[{\"type\":\"ul\",\"props\":{\"ref\":\"Y\",\"a-b-c\":[1,2]},\"kids\":[\"*/\",{\"type\":\"svg:rect\",\"props\":null,\"kids\":[\"  \",{\"type\":\"INNER\",\"props\":{\"a-b-c\":true,\"className\":\"\"},\"kids\":[\" & /* é \"]}]},\"&quo&; 😀 é \",{\"type\":\"p\",\"props\":{\"ref\":{\"a\":\"X\",\"p\":1,\"q\":\"Q\"},\"p\":1,\"q\":\"Q\",\"z\":1},\"kids\":[\"é hello < [i]\"]}]},\"a// x=1  (call) < 🎉\"]},{\"type\":\"ul\",\"props\":null,\"kids\":[]}]}"
+   },
+   "bun": {
+    "ok": false,
+    "error": "bun crashed",
+    "crashed": true
+   }
+  },
+  {
+   "id": 1586,
+   "jsx": "<div class=\"//  &#65# &lt;\"\n  data-x={\"str\"}\n  children={obj1.q}>{-2}</div>",
+   "mutated": true,
+   "cat": "porffor-accepts-only",
+   "porf": {
+    "ok": true,
+    "value": "{\"type\":\"div\",\"props\":{\"class\":\"//  &#65# <\",\"data-x\":\"str\",\"children\":\"Q\"},\"kids\":[-2]}"
+   },
+   "bun": {
+    "ok": false,
+    "error": "Invalid JSX entity escape: #65# &lt"
+   }
+  },
+  {
+   "id": 1654,
+   "jsx": "<span {...({ k: x })}\n  {...({ k: x })}><a1>{// line\n}<>/*  x>\n\n(call) \n {1}</>B2\n</a1>{0.5}{'s'}é\n//\n  it's\n\n#</span>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `>`. Did you mean `{'>'}` or `&gt;`? (5:8)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"span\",\"props\":{\"k\":\"X\"},\"kids\":[{\"type\":\"a1\",\"props\":null,\"kids\":[{\"type\":\"FRAG\",\"props\":null,\"kids\":[\"/*  x> (call)\",1]},\"B2\"]},0.5,\"s\",\"é // it's #\"]}"
+   }
+  },
+  {
+   "id": 1719,
+   "jsx": "<p data-x><ns1.Inner></ns1.Inner><Comp>ns1.deep}</Comp> B2  &quot; </p>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `}`. Did you mean `{'}'}` or `&rbrace;`? (3:58)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"p\",\"props\":{\"data-x\":true},\"kids\":[{\"type\":\"INNER\",\"props\":null,\"kids\":[]},{\"type\":\"COMP\",\"props\":null,\"kids\":[\"ns1.deep}\"]},\" B2  \\\" \"]}"
+   }
+  },
+  {
+   "id": 1777,
+   "jsx": "<a1>  a ...\n\n日本 &gt;x=1\n\\n\n  1\n}é{false}{// line\n}</a1>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `}`. Did you mean `{'}'}` or `&rbrace;`? (8:0)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"a1\",\"props\":null,\"kids\":[\"  a ... 日本 >x=1 \\\\n 1 }é\",false]}"
+   }
+  },
+  {
+   "id": 1836,
+   "jsx": "<div ref={'s'}>\n&lt;\n  &quot;}[i] \n hello\n  ...</div>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `}`. Did you mean `{'}'}` or `&rbrace;`? (5:8)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"div\",\"props\":{\"ref\":\"s\"},\"kids\":[\"< \\\"}[i] hello ...\"]}"
+   }
+  },
+  {
+   "id": 1866,
+   "jsx": "<span class={obj1.q}> ...\n&#65;&gt; é\n  }/<p xlink:href children={({ a: 1 })}/></span>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `}`. Did you mean `{'}'}` or `&rbrace;`? (5:2)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"span\",\"props\":{\"class\":\"Q\"},\"kids\":[\" ... A> é }/\",{\"type\":\"p\",\"props\":{\"xlink:href\":true,\"children\":{\"a\":1}},\"kids\":[]}]}"
+   }
+  },
+  {
+   "id": 1890,
+   "jsx": "<my-el className>x=1 a\n\n<div xlink:href=\"B2  //  &gt;\"  aria-label=\"hello\">{/**/}{[x, [y]]}it's \n >\n</div></my-el>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `>`. Did you mean `{'>'}` or `&gt;`? (6:1)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"my-el\",\"props\":{\"className\":true},\"kids\":[\"x=1 a\",{\"type\":\"div\",\"props\":{\"xlink:href\":\"B2  //  >\",\"aria-label\":\"hello\"},\"kids\":[[\"X\",[\"Y\"]],\"it's >\"]}]}"
+   }
+  },
+  {
+   "id": 2035,
+   "jsx": "<li key=\"é \n[i] it's\"\n  xlink:href={\"str\"}><div>{obj1.q} <li a-b-c=\"//\"></li></div>\n  </li>",
+   "mutated": true,
+   "cat": "attr-newline",
+   "porf": {
+    "ok": true,
+    "value": "{\"type\":\"li\",\"props\":{\"key\":\"é \\n[i] it's\",\"xlink:href\":\"str\"},\"kids\":[{\"type\":\"div\",\"props\":null,\"kids\":[\"Q\",\" \",{\"type\":\"li\",\"props\":{\"a-b-c\":\"//\"},\"kids\":[]}]}]}"
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"li\",\"props\":{\"key\":\"é [i] it's\",\"xlink:href\":\"str\"},\"kids\":[{\"type\":\"div\",\"props\":null,\"kids\":[\"Q\",\" \",{\"type\":\"li\",\"props\":{\"a-b-c\":\"//\"},\"kids\":[]}]}]}"
+   }
+  },
+  {
+   "id": 2058,
+   "jsx": "<my-el children={'s'}  class=\"&#65;\"  key='&#x1F6🎉0;'>{/* c */}<>{obj1.q}&lt;\n\nx\n  B2 \n </></my-el>",
+   "mutated": true,
+   "cat": "porffor-accepts-only",
+   "porf": {
+    "ok": true,
+    "value": "{\"type\":\"my-el\",\"props\":{\"children\":\"s\",\"class\":\"A\",\"key\":\"&#x1F6🎉0;\"},\"kids\":[{\"type\":\"FRAG\",\"props\":null,\"kids\":[\"Q\",\"< x B2\"]}]}"
+   },
+   "bun": {
+    "ok": false,
+    "error": "Invalid JSX entity escape: #x1F6ð0"
+   }
+  },
+  {
+   "id": 2065,
+   "jsx": "<p x1=\"\" on={true} className=\"(call) hello\">{({ a: x, ...obj1 })}&quot;\n  (call>\n/*  //\nhello</p>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `>`. Did you mean `{'>'}` or `&gt;`? (4:7)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"p\",\"props\":{\"x1\":\"\",\"on\":true,\"className\":\"(call) hello\"},\"kids\":[{\"a\":\"X\",\"p\":1,\"q\":\"Q\"},\"\\\" (call> /*  // hello\"]}"
+   }
+  },
+  {
+   "id": 2106,
+   "jsx": "<p key={\"str\"}><Comp ref='[i]'  {...null}  className={obj1.q}>\n  ... \n x \n x /*{ }</Comp> it's a.b \n <my-el key x1={1} on=\"\"><div key  children=\"[i] x=1  1\"/>&quot;\n🎉 $ <div on={-2} /> <my-el on={x} {...null}><span data-x=\"\">\n&quot;</span></my-el></my-el></p>",
+   "mutated": false,
+   "cat": "porffor-accepts-only",
+   "porf": {
+    "ok": true,
+    "value": "{\"type\":\"p\",\"props\":{\"key\":\"str\"},\"kids\":[{\"type\":\"COMP\",\"props\":{\"ref\":\"[i]\",\"className\":\"Q\"},\"kids\":[\"... x x /*\"]},\" it's a.b\",{\"type\":\"my-el\",\"props\":{\"key\":true,\"x1\":1,\"on\":\"\"},\"kids\":[{\"type\":\"div\",\"props\":{\"key\":true,\"children\":\"[i] x=1  1\"},\"kids\":[]},\"\\\" 🎉 $ \",{\"type\":\"div\",\"props\":{\"on\":-2},\"kids\":[]},\" \",{\"type\":\"my-el\",\"props\":{\"on\":\"X\"},\"kids\":[{\"type\":\"span\",\"props\":{\"data-x\":\"\"},\"kids\":[\"\\\"\"]}]}]}]}"
+   },
+   "bun": {
+    "ok": false,
+    "error": "Parse error"
+   }
+  },
+  {
+   "id": 2318,
+   "jsx": "<my-el>a &gt; \n <Zsvg:rect {...({ k: x })} id={({ a: x, ...obj1 })} /><div {...obj1}><p xlink:href=\"... 日本\"  aria-label=\"&nbsp;  //\">{ }</p></div></my-el>",
+   "mutated": true,
+   "cat": "porffor-accepts-only",
+   "porf": {
+    "ok": true,
+    "value": "{\"type\":\"my-el\",\"props\":null,\"kids\":[\"a >\",{\"type\":\"Zsvg:rect\",\"props\":{\"k\":\"X\",\"id\":{\"a\":\"X\",\"p\":1,\"q\":\"Q\"}},\"kids\":[]},{\"type\":\"div\",\"props\":{\"p\":1,\"q\":\"Q\"},\"kids\":[{\"type\":\"p\",\"props\":{\"xlink:href\":\"... 日本\",\"aria-label\":\"   //\"},\"kids\":[]}]}]}"
+   },
+   "bun": {
+    "ok": false,
+    "error": "Unexpected token ':'. Expected ')' to end an argument list."
+   }
+  },
+  {
+   "id": 2732,
+   "jsx": "<a1 ref=\"1 x=1\" a-b-c=\"[i] &#65;\" x1='&#65; its  x'><span>{0.5}//  x  [i]{false}</span>\n{-2}/**/}</a1>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `}`. Did you mean `{'}'}` or `&rbrace;`? (4:8)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"a1\",\"props\":{\"ref\":\"1 x=1\",\"a-b-c\":\"[i] A\",\"x1\":\"A its  x\"},\"kids\":[{\"type\":\"span\",\"props\":null,\"kids\":[0.5,\"//  x  [i]\",false]},-2,\"/**/}\"]}"
+   }
+  },
+  {
+   "id": 2740,
+   "jsx": "<li key='a' class={\"str\"} {...({ k: x })}>&#x41;a \n} &nbsp;&copy;  x  x</li>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `}`. Did you mean `{'}'}` or `&rbrace;`? (4:0)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"li\",\"props\":{\"key\":\"a\",\"class\":\"str\",\"k\":\"X\"},\"kids\":[\"Aa }  ©  x  x\"]}"
+   }
+  },
+  {
+   "id": 2810,
+   "jsx": "<svg:rect className='&#x1F600; a'>#span/>\n\n \n */\nB2$</svg:rect>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `>`. Did you mean `{'>'}` or `&gt;`? (3:51)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"svg:rect\",\"props\":{\"className\":\"😀 a\"},\"kids\":[\"#span/> */ B2$\"]}"
+   }
+  },
+  {
+   "id": 2817,
+   "jsx": "<>{x}{[, 2]}{}</>",
+   "mutated": true,
+   "cat": "porffor-accepts-only",
+   "porf": {
+    "ok": false,
+    "error": "Cannot read properties of null (reading 'type')",
+    "syntax": false,
+    "parse": false,
+    "unsupported": false
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"FRAG\",\"props\":null,\"kids\":[\"X\",[\"__undefined__\",2]]}"
+   }
+  },
+  {
+   "id": 2975,
+   "jsx": "<span>&mdash; \n a\n  a.}b \n &eacute;\n<p></p>{null}</span>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `}`. Did you mean `{'}'}` or `&rbrace;`? (5:4)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"span\",\"props\":null,\"kids\":[\"— a a.}b é\",{\"type\":\"p\",\"props\":null,\"kids\":[]},null]}"
+   }
+  },
+  {
+   "id": 2993,
+   "jsx": "<span on\n  children=\"1 &quot;  &#x41;\">}</span>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `}`. Did you mean `{'}'}` or `&rbrace;`? (4:30)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"span\",\"props\":{\"on\":true,\"children\":\"1 \\\"  A\"},\"kids\":[\"}\"]}"
+   }
+  },
+  {
+   "id": 3002,
+   "jsx": "<my-el key='x=1'>\n-2} 🎉\n&amp; \n x=1 \n a B2{1}</my-el>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `}`. Did you mean `{'}'}` or `&rbrace;`? (4:2)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"my-el\",\"props\":{\"key\":\"x=1\"},\"kids\":[\"-2} 🎉 & x=1 a B2\",1]}"
+   }
+  },
+  {
+   "id": 3067,
+   "jsx": "<ns1.Inner class={({ a: x, ...obj1 })}><ul />\n  $Comp}{({ a: x, ...obj1 })}</ns1.Inner>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `}`. Did you mean `{'}'}` or `&rbrace;`? (4:7)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"INNER\",\"props\":{\"class\":{\"a\":\"X\",\"p\":1,\"q\":\"Q\"}},\"kids\":[{\"type\":\"ul\",\"props\":null,\"kids\":[]},\"$Comp}\",{\"a\":\"X\",\"p\":1,\"q\":\"Q\"}]}"
+   }
+  },
+  {
+   "id": 3400,
+   "jsx": "<ns1.deep.Leaf on=\"a  &amp; &lt;\"><a1 {...({})}><a1><a1 a-b-c=\"é\"> <>{obj1.q}</><ns1.Inner className>&eacute;</ns1.Inner><div on={y}>{Comp}</div>{ }</a1>{undefined}<my-el children='&copy; a.b /*'>\\n\n\n #\n  */  &nbsp; hello\n\n&eacute; \n ...{[1, 2]}</my-el>\n  <span xlink:href=\"\" aria-label={true} className></span>  </a1>it's\n\n{true}</a1>///* x<Comp {...obj1} ref={undefined}>{undefined} <span aria-label=''><svg:rect xlink:href={({ a: x, ...obj1 })}><div a-b-c=''\n  a-b-c=\"/* é\"\n  children={\"str\"}></div></svg:rect>é[1, 2]}B2\n  &eacute;\n  &lt;  a.b &quot;</span></Comp></ns1.deep.Leaf>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `}`. Did you mean `{'}'}` or `&rbrace;`? (14:43)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"LEAF\",\"props\":{\"on\":\"a  & <\"},\"kids\":[{\"type\":\"a1\",\"props\":{},\"kids\":[{\"type\":\"a1\",\"props\":null,\"kids\":[{\"type\":\"a1\",\"props\":{\"a-b-c\":\"é\"},\"kids\":[\" \",{\"type\":\"FRAG\",\"props\":null,\"kids\":[\"Q\"]},{\"type\":\"INNER\",\"props\":{\"className\":true},\"kids\":[\"é\"]},{\"type\":\"div\",\"props\":{\"on\":\"Y\"},\"kids\":[\"COMP\"]}]},\"__undefined__\",{\"type\":\"my-el\",\"props\":{\"children\":\"© a.b /*\"},\"kids\":[\"\\\\n # */    hello é ...\",[1,2]]},{\"type\":\"span\",\"props\":{\"xlink:href\":\"\",\"aria-label\":true,\"className\":true},\"kids\":[]},\"  \"]},\"it's\",true]},\"///* x\",{\"type\":\"COMP\",\"props\":{\"p\":1,\"q\":\"Q\",\"ref\":\"__undefined__\"},\"kids\":[\"__undefined__\",\" \",{\"type\":\"span\",\"props\":{\"aria-label\":\"\"},\"kids\":[{\"type\":\"svg:rect\",\"props\":{\"xlink:href\":{\"a\":\"X\",\"p\":1,\"q\":\"Q\"}},\"kids\":[{\"type\":\"div\",\"props\":{\"a-b-c\":\"/* é\",\"children\":\"str\"},\"kids\":[]}]},\"é[1, 2]}B2 é <  a.b \\\"\"]}]}]}"
+   }
+  },
+  {
+   "id": 3537,
+   "jsx": "<ul {...({ ...obj1, z: 1 })} id={({ a: 1 })} ref={[x, [y]]}><>&copy;\n > &nbsp;\n  &#x41;\n</>{ }{[x, [y]]}</ul>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `>`. Did you mean `{'>'}` or `&gt;`? (4:1)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"ul\",\"props\":{\"p\":1,\"q\":\"Q\",\"z\":1,\"id\":{\"a\":1},\"ref\":[\"X\",[\"Y\"]]},\"kids\":[{\"type\":\"FRAG\",\"props\":null,\"kids\":[\"© >   A\"]},[\"X\",[\"Y\"]]]}"
+   }
+  },
+  {
+   "id": 3556,
+   "jsx": "<ns1.Inner>{/**/}{0.}}&mdash;{undefined}</ns1.Inner>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `}`. Did you mean `{'}'}` or `&rbrace;`? (3:32)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"INNER\",\"props\":null,\"kids\":[0,\"}—\",\"__undefined__\"]}"
+   }
+  },
+  {
+   "id": 3565,
+   "jsx": "<li {...({ k: x })}\n  ref=\"a.b &#x1F6{0;\"\n  ref={\"str\"}/>",
+   "mutated": true,
+   "cat": "porffor-accepts-only",
+   "porf": {
+    "ok": true,
+    "value": "{\"type\":\"li\",\"props\":{\"k\":\"X\",\"ref\":\"str\"},\"kids\":[]}"
+   },
+   "bun": {
+    "ok": false,
+    "error": "Invalid JSX entity escape: #x1F6{0"
+   }
+  },
+  {
+   "id": 3583,
+   "jsx": "<>\"'s'}</>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `}`. Did you mean `{'}'}` or `&rbrace;`? (3:17)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"FRAG\",\"props\":null,\"kids\":[\"\\\"'s'}\"]}"
+   }
+  },
+  {
+   "id": 3593,
+   "jsx": "<a1 className={true}> ... &hellip>;\n\n*/ \\n\n\n{/**/}</a1>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `>`. Did you mean `{'>'}` or `&gt;`? (3:44)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"a1\",\"props\":{\"className\":true},\"kids\":[\" ... &hellip>; */ \\\\n\"]}"
+   }
+  },
+  {
+   "id": 3643,
+   "jsx": "<Comp>&nbsp; \n &#65\";{true}</Comp>",
+   "mutated": true,
+   "cat": "porffor-accepts-only",
+   "porf": {
+    "ok": true,
+    "value": "{\"type\":\"COMP\",\"props\":null,\"kids\":[\"  &#65\\\";\",true]}"
+   },
+   "bun": {
+    "ok": false,
+    "error": "Invalid JSX entity escape: #65\""
+   }
+  },
+  {
+   "id": 3647,
+   "jsx": "<li aria-label=\"it's &quot;\"\n  class={\"str\"}\n  ref=\"1  \\n  x=1\">{ns1.deep}he>llo x\n  </li>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `>`. Did you mean `{'>'}` or `&gt;`? (5:31)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"li\",\"props\":{\"aria-label\":\"it's \\\"\",\"class\":\"str\",\"ref\":\"1  \\\\n  x=1\"},\"kids\":[{\"Leaf\":\"LEAF\"},\"he>llo x\"]}"
+   }
+  },
+  {
+   "id": 3881,
+   "jsx": "<li>{0.5}{x}{ns1.deep}[x, [y]]}</li>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `}`. Did you mean `{'}'}` or `&rbrace;`? (3:41)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"li\",\"props\":null,\"kids\":[0.5,\"X\",{\"Leaf\":\"LEAF\"},\"[x, [y]]}\"]}"
+   }
+  },
+  {
+   "id": 3973,
+   "jsx": "<span {...({ ...obj1, z: 1 })} {...obj1}><a1 {...null}>{[x, [y]]}it's  B2 \n //\n&quot}$ \n ...</a1>{y}{Comp}&quot;\n(call)</span>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `}`. Did you mean `{'}'}` or `&rbrace;`? (5:5)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"span\",\"props\":{\"p\":1,\"q\":\"Q\",\"z\":1},\"kids\":[{\"type\":\"a1\",\"props\":{},\"kids\":[[\"X\",[\"Y\"]],\"it's  B2 // &quot}$ ...\"]},\"Y\",\"COMP\",\"\\\" (call)\"]}"
+   }
+  },
+  {
+   "id": 4031,
+   "jsx": "<div>>'s'}</div>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `>`. Did you mean `{'>'}` or `&gt;`? (3:16)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"div\",\"props\":null,\"kids\":[\">'s'}\"]}"
+   }
+  },
+  {
+   "id": 4169,
+   "jsx": "<>&#65';\n  it's\n...</>",
+   "mutated": true,
+   "cat": "porffor-accepts-only",
+   "porf": {
+    "ok": true,
+    "value": "{\"type\":\"FRAG\",\"props\":null,\"kids\":[\"&#65'; it's ...\"]}"
+   },
+   "bun": {
+    "ok": false,
+    "error": "Invalid JSX entity escape: #65'"
+   }
+  },
+  {
+   "id": 4277,
+   "jsx": "<p data-x>/**/}</p>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `}`. Did you mean `{'}'}` or `&rbrace;`? (3:25)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"p\",\"props\":{\"data-x\":true},\"kids\":[\"/**/}\"]}"
+   }
+  },
+  {
+   "id": 4296,
+   "jsx": "<ul ari>-label={y}  x1=\"\"><ns1.deep.Leaf {...({})} a-b-c aria-label={x}>{null}//\n  &quot;\n  (call)&nbsp; \n &lt; &gt;</ns1.deep.Leaf> </ul>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `>`. Did you mean `{'>'}` or `&gt;`? (3:36)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"ul\",\"props\":{\"ari\":true},\"kids\":[\"-label=\",\"Y\",\"  x1=\\\"\\\">\",{\"type\":\"LEAF\",\"props\":{\"a-b-c\":true,\"aria-label\":\"X\"},\"kids\":[null,\"// \\\" (call)  < >\"]},\" \"]}"
+   }
+  },
+  {
+   "id": 4397,
+   "jsx": "<div on {...({ ...obj1, z: 1 })} on=\"日本 it's\">#\n\n日本\n  //\n  (call)\n{Comp} ns1.deep}</div>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `}`. Did you mean `{'}'}` or `&rbrace;`? (8:15)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"div\",\"props\":{\"on\":\"日本 it's\",\"p\":1,\"q\":\"Q\",\"z\":1},\"kids\":[\"# 日本 // (call)\",\"COMP\",\" ns1.deep}\"]}"
+   }
+  },
+  {
+   "id": 4534,
+   "jsx": "<Comp ref={Comp} id=\"#  it's\" children>/* &a}p;\n\n... \n {[1, 2]}{[1, 2]}</Comp>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `}`. Did you mean `{'}'}` or `&rbrace;`? (3:55)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"COMP\",\"props\":{\"ref\":\"COMP\",\"id\":\"#  it's\",\"children\":true},\"kids\":[\"/* &a}p; ...\",[1,2],[1,2]]}"
+   }
+  },
+  {
+   "id": 4633,
+   "jsx": "<my-el>é\n$\n\n[i]\n...  &am&; &lt; \n */ \n x </my-el>",
+   "mutated": true,
+   "cat": "porffor-accepts-only",
+   "porf": {
+    "ok": true,
+    "value": "{\"type\":\"my-el\",\"props\":null,\"kids\":[\"é $ [i] ...  &am&; < */ x \"]}"
+   },
+   "bun": {
+    "ok": false,
+    "error": "bun crashed",
+    "crashed": true
+   }
+  },
+  {
+   "id": 4643,
+   "jsx": "<>{0.5} \n}1</>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `}`. Did you mean `{'}'}` or `&rbrace;`? (4:0)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"FRAG\",\"props\":null,\"kids\":[0.5,\"}1\"]}"
+   }
+  },
+  {
+   "id": 4713,
+   "jsx": "<ul aria-label=\"*/  it's\">}</ul>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `}`. Did you mean `{'}'}` or `&rbrace;`? (3:37)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"ul\",\"props\":{\"aria-label\":\"*/  it's\"},\"kids\":[\"}\"]}"
+   }
+  },
+  {
+   "id": 4733,
+   "jsx": "<ns1.Inner>\n<a1 key=\"a.b  #\">hello\n  ...{\"str\"}</a1>\n\n <li id=\"//  &amp\n; &lt;\"\n  data-x=\"(call)\">{/* c */}\n  <Comp id={true} children={x}><ns1.deep.Leaf />B2 \n it's\n  x=1{// line\n}<svg:rect /></Comp>x=1</li> \n {\"str\"}</ns1.Inner>",
+   "mutated": true,
+   "cat": "attr-newline",
+   "porf": {
+    "ok": true,
+    "value": "{\"type\":\"INNER\",\"props\":null,\"kids\":[{\"type\":\"a1\",\"props\":{\"key\":\"a.b  #\"},\"kids\":[\"hello ...\",\"str\"]},{\"type\":\"li\",\"props\":{\"id\":\"//  &amp\\n; <\",\"data-x\":\"(call)\"},\"kids\":[{\"type\":\"COMP\",\"props\":{\"id\":true,\"children\":\"X\"},\"kids\":[{\"type\":\"LEAF\",\"props\":null,\"kids\":[]},\"B2 it's x=1\",{\"type\":\"svg:rect\",\"props\":null,\"kids\":[]}]},\"x=1\"]},\"str\"]}"
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"INNER\",\"props\":null,\"kids\":[{\"type\":\"a1\",\"props\":{\"key\":\"a.b  #\"},\"kids\":[\"hello ...\",\"str\"]},{\"type\":\"li\",\"props\":{\"id\":\"//  &amp ; <\",\"data-x\":\"(call)\"},\"kids\":[{\"type\":\"COMP\",\"props\":{\"id\":true,\"children\":\"X\"},\"kids\":[{\"type\":\"LEAF\",\"props\":null,\"kids\":[]},\"B2 it's x=1\",{\"type\":\"svg:rect\",\"props\":null,\"kids\":[]}]},\"x=1\"]},\"str\"]}"
+   }
+  },
+  {
+   "id": 4744,
+   "jsx": "<my-el data-x>{/* c */}{x}{null}<ul children='&copy;  */ its' x1=\"&quot;  */\">{false}}\n\n<ns1.deep.Leaf className={[x, [y]]}>\n\n&eacute;  a.b\n#\n</ns1.deep.Leaf>{[x, [y]]}</ul></my-el>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `}`. Did you mean `{'}'}` or `&rbrace;`? (3:96)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"my-el\",\"props\":{\"data-x\":true},\"kids\":[\"X\",null,{\"type\":\"ul\",\"props\":{\"children\":\"©  */ its\",\"x1\":\"\\\"  */\"},\"kids\":[false,\"}\",{\"type\":\"LEAF\",\"props\":{\"className\":[\"X\",[\"Y\"]]},\"kids\":[\"é  a.b #\"]},[\"X\",[\"Y\"]]]}]}"
+   }
+  },
+  {
+   "id": 4904,
+   "jsx": "<p class=\"&gt;  &copy;\">{({ a: 1 })} B2\n(call)\n\nB2 $&#x1F600;  (call)\na\n  🎉\n&#x=F600;\n\nB2 x=1</p>",
+   "mutated": true,
+   "cat": "porffor-accepts-only",
+   "porf": {
+    "ok": true,
+    "value": "{\"type\":\"p\",\"props\":{\"class\":\">  ©\"},\"kids\":[{\"a\":1},\" B2 (call) B2 $😀  (call) a 🎉 &#x=F600; B2 x=1\"]}"
+   },
+   "bun": {
+    "ok": false,
+    "error": "Invalid JSX entity escape: #x=F600"
+   }
+  },
+  {
+   "id": 4940,
+   "jsx": "<>\\n\nx=1 \n (call) x=1 # \n &e>cute;\n*/\n  &gt;  <>{/**/}</></>",
+   "mutated": true,
+   "cat": "strict-text",
+   "porf": {
+    "ok": false,
+    "error": "Unexpected token `>`. Did you mean `{'>'}` or `&gt;`? (6:3)",
+    "syntax": true,
+    "parse": true
+   },
+   "bun": {
+    "ok": true,
+    "value": "{\"type\":\"FRAG\",\"props\":null,\"kids\":[\"\\\\n x=1 (call) x=1 # &e>cute; */ >  \",{\"type\":\"FRAG\",\"props\":null,\"kids\":[]}]}"
+   }
+  }
+ ]
+}
